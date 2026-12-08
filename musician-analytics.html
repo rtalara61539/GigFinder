@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GigFinder — Musician Analytics</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="analytics-page analytics-musician-page">
+    <div class="app-shell analytics-shell">
+      <header class="topbar analytics-topbar">
+        <a href="index.html" class="brand">
+          <span class="brand-mark"><img src="src/img/GigFinder%20Logo%20Design.png" alt="GigFinder logo" /></span>
+          <span>GigFinder</span>
+        </a>
+        <div class="topbar-actions">
+          <button class="icon-pill mobile-only" data-nav-toggle aria-label="Toggle navigation">☰</button>
+          <a class="icon-pill hide-mobile" href="musician-dashboard.html">Dashboard</a>
+          <a class="icon-pill hide-mobile" href="bookingrequest.html">Requests</a>
+          <a class="avatar-pill" href="musician-profile.html?view=owner"><span class="avatar">NV</span><span>Nova</span></a>
+        </div>
+      </header>
+
+      <div class="layout analytics-layout">
+        <aside class="sidebar analytics-sidebar">
+          <div class="sidebar-section-label">Analytics</div>
+          <div class="nav-list">
+            <a class="nav-link" href="musician-dashboard.html"><span class="nav-icon" aria-hidden="true">⌂</span><span>Dashboard</span></a>
+            <a class="nav-link active" href="musician-analytics.html"><span class="nav-icon" aria-hidden="true">◌</span><span>My Performance Analytics</span></a>
+            <a class="nav-link" href="bookingrequest.html"><span class="nav-icon" aria-hidden="true">◷</span><span>Booking Requests</span></a>
+            <a class="nav-link" href="messages.html"><span class="nav-icon" aria-hidden="true">✉</span><span>Messages</span></a>
+            <a class="nav-link" href="settings.html"><span class="nav-icon" aria-hidden="true">⚙</span><span>Settings</span></a>
+          </div>
+        </aside>
+
+        <main class="page analytics-page-main">
+          <div class="page-header analytics-header">
+            <div>
+              <div class="dashboard-kicker">Performance insights</div>
+              <h2>My Performance Analytics</h2>
+              <div class="section-subtitle">Understand how your profile, bookings, and portfolio attract clients and convert interest into gigs.</div>
+            </div>
+            <div class="inline-actions">
+              <button class="btn btn-secondary" type="button">Generate Report</button>
+            </div>
+          </div>
+
+          <div class="data-pipeline" aria-label="Data pipeline">
+            <span>Data Collection</span>
+            <span aria-hidden="true">↓</span>
+            <span>Data Processing</span>
+            <span aria-hidden="true">↓</span>
+            <span>Data Analysis</span>
+            <span aria-hidden="true">↓</span>
+            <span>Data Visualization</span>
+            <span aria-hidden="true">↓</span>
+            <span>Decision Making</span>
+          </div>
+
+          <div class="stats-grid analytics-summary-grid">
+            <div class="stat-card analytics-stat-card">
+              <div class="stat-icon">150</div>
+              <div>
+                <div class="label">Profile views</div>
+                <div class="value">150</div>
+              </div>
+            </div>
+            <div class="stat-card analytics-stat-card">
+              <div class="stat-icon accent-purple">86%</div>
+              <div>
+                <div class="label">Response rate</div>
+                <div class="value">86%</div>
+              </div>
+            </div>
+            <div class="stat-card analytics-stat-card">
+              <div class="stat-icon accent-blue">24</div>
+              <div>
+                <div class="label">Pending requests</div>
+                <div class="value">24</div>
+              </div>
+            </div>
+            <div class="stat-card analytics-stat-card">
+              <div class="stat-icon accent-green">₱48k</div>
+              <div>
+                <div class="label">Earnings</div>
+                <div class="value">₱48k</div>
+              </div>
+            </div>
+            <div class="stat-card analytics-stat-card">
+              <div class="stat-icon accent-amber">18</div>
+              <div>
+                <div class="label">Upcoming gigs</div>
+                <div class="value">18</div>
+              </div>
+            </div>
+            <div class="stat-card analytics-stat-card">
+              <div class="stat-icon accent-danger">75%</div>
+              <div>
+                <div class="label">Conversion rate</div>
+                <div class="value">75%</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="analytics-grid two-col">
+            <section class="card analytics-card chart-card">
+              <div class="section-heading analytics-heading">
+                <div>
+                  <h3>Bookings per month</h3>
+                  <div class="section-subtitle">Performance trend over the last six months</div>
+                </div>
+                <span class="badge">Growth</span>
+              </div>
+              <svg viewBox="0 0 520 220" class="line-chart" aria-label="Musician booking trend by month">
+                <g class="grid-lines">
+                  <line x1="40" y1="20" x2="480" y2="20" />
+                  <line x1="40" y1="70" x2="480" y2="70" />
+                  <line x1="40" y1="120" x2="480" y2="120" />
+                  <line x1="40" y1="170" x2="480" y2="170" />
+                </g>
+                <polyline points="50,150 120,100 190,80 260,65 330,90 400,55 470,38" />
+                <g class="chart-points">
+                  <circle cx="50" cy="150" r="5" />
+                  <circle cx="120" cy="100" r="5" />
+                  <circle cx="190" cy="80" r="5" />
+                  <circle cx="260" cy="65" r="5" />
+                  <circle cx="330" cy="90" r="5" />
+                  <circle cx="400" cy="55" r="5" />
+                  <circle cx="470" cy="38" r="5" />
+                </g>
+                <g class="axis-labels">
+                  <text x="42" y="205">Jan</text>
+                  <text x="115" y="205">Feb</text>
+                  <text x="188" y="205">Mar</text>
+                  <text x="260" y="205">Apr</text>
+                  <text x="330" y="205">May</text>
+                  <text x="400" y="205">Jun</text>
+                </g>
+              </svg>
+            </section>
+
+            <section class="card analytics-card success-card">
+              <div class="section-heading analytics-heading">
+                <div>
+                  <h3>Booking success rate</h3>
+                  <div class="section-subtitle">Conversion from inquiry to confirmed booking</div>
+                </div>
+              </div>
+              <div class="score-ring" aria-label="75 percent booking success rate">
+                <div class="ring-center">
+                  <strong>75%</strong>
+                  <span>Success rate</span>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <div class="analytics-grid three-col">
+            <section class="card analytics-card">
+              <div class="section-heading analytics-heading">
+                <div>
+                  <h3>Bookings by Location</h3>
+                  <div class="section-subtitle">Where the artist receives bookings</div>
+                </div>
+              </div>
+              <ul class="location-list">
+                <li><span>Digos City</span><strong>10</strong></li>
+                <li><span>Bansalan</span><strong>5</strong></li>
+                <li><span>Padada</span><strong>3</strong></li>
+                <li><span>Santa Cruz</span><strong>2</strong></li>
+              </ul>
+            </section>
+
+            <section class="card analytics-card">
+              <div class="section-heading analytics-heading">
+                <div>
+                  <h3>How clients found me</h3>
+                  <div class="section-subtitle">Top booking acquisition channels</div>
+                </div>
+              </div>
+              <div class="stacked-metrics">
+                <div class="metric-row"><span>Musician Search</span><strong>30%</strong></div>
+                <div class="progress"><span style="width: 30%;"></span></div>
+                <div class="metric-row"><span>Geolocation Search</span><strong>22%</strong></div>
+                <div class="progress"><span style="width: 22%; background: #34d399;"></span></div>
+                <div class="metric-row"><span>Genre Filter</span><strong>18%</strong></div>
+                <div class="progress"><span style="width: 18%; background: #fbbf24;"></span></div>
+                <div class="metric-row"><span>Featured Profile</span><strong>15%</strong></div>
+                <div class="progress"><span style="width: 15%; background: #f97316;"></span></div>
+              </div>
+            </section>
+
+            <section class="card analytics-card filter-card">
+              <div class="section-heading analytics-heading">
+                <div>
+                  <h3>Filters</h3>
+                  <div class="section-subtitle">Analyze recent booking details</div>
+                </div>
+              </div>
+              <div class="filter-row">
+                <label>Date</label>
+                <input type="text" value="Last 6 months" />
+              </div>
+              <div class="filter-row">
+                <label>Booking Status</label>
+                <select>
+                  <option>Confirmed</option>
+                  <option>Completed</option>
+                  <option>Cancelled</option>
+                </select>
+              </div>
+              <div class="filter-row">
+                <label>Location</label>
+                <select>
+                  <option>Digos City</option>
+                  <option>Bansalan</option>
+                  <option>Padada</option>
+                  <option>Santa Cruz</option>
+                </select>
+              </div>
+            </section>
+          </div>
+
+          <section class="card analytics-card table-card">
+            <div class="section-heading analytics-heading">
+              <div>
+                <h3>Portfolio Performance</h3>
+                <div class="section-subtitle">Profile activity and conversion metrics</div>
+              </div>
+            </div>
+            <div class="mini-metric-grid">
+              <div class="mini-metric">
+                <span>Profile Views</span>
+                <strong>150</strong>
+              </div>
+              <div class="mini-metric">
+                <span>Portfolio Views</span>
+                <strong>65</strong>
+              </div>
+              <div class="mini-metric">
+                <span>Video Views</span>
+                <strong>42</strong>
+              </div>
+              <div class="mini-metric">
+                <span>Booking Requests Generated</span>
+                <strong>24</strong>
+              </div>
+            </div>
+          </section>
+
+          <section class="card analytics-card table-card">
+            <div class="section-heading analytics-heading">
+              <div>
+                <h3>Recent Booking Requests</h3>
+                <div class="section-subtitle">Latest client inquiries and requests</div>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="bookings-table analytics-table">
+                <thead>
+                  <tr>
+                    <th>Client</th>
+                    <th>Event</th>
+                    <th>Date</th>
+                    <th>Location</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Ava Chen</td>
+                    <td>Private Birthday</td>
+                    <td>12 Jul 2026</td>
+                    <td>Digos City</td>
+                    <td class="status-confirmed">Confirmed</td>
+                  </tr>
+                  <tr>
+                    <td>Marco Santos</td>
+                    <td>Wedding Reception</td>
+                    <td>18 Jul 2026</td>
+                    <td>Bansalan</td>
+                    <td class="status-pending">Pending</td>
+                  </tr>
+                  <tr>
+                    <td>Rielle Gomez</td>
+                    <td>Corporate Gathering</td>
+                    <td>25 Jul 2026</td>
+                    <td>Padada</td>
+                    <td class="status-confirmed">Confirmed</td>
+                  </tr>
+                  <tr>
+                    <td>Leah Ramos</td>
+                    <td>Garden Party</td>
+                    <td>30 Jul 2026</td>
+                    <td>Santa Cruz</td>
+                    <td class="status-cancelled">Cancelled</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+    <script src="script.js?v=account-name-20261208"></script>
+  </body>
+</html>

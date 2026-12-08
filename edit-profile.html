@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GigFinder — Edit Profile</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="edit-profile-page">
+    <a href="#main-content" class="skip-to-main">Skip to main content</a>
+    <div class="app-shell">
+      <header class="topbar">
+        <a href="index.html" class="brand">
+          <span class="brand-mark"><img src="src/img/GigFinder%20Logo%20Design.png" alt="GigFinder logo" /></span>
+          <span>GigFinder</span>
+        </a>
+        <div class="topbar-actions">
+          <a class="icon-pill hide-mobile" href="client-profile.html">Profile</a>
+          <a class="icon-pill hide-mobile" href="settings.html">Settings</a>
+          <a class="avatar-pill" href="client-profile.html"><span class="avatar">C</span><span>Client</span></a>
+        </div>
+      </header>
+
+      <main class="page edit-profile-content" id="main-content">
+        <div class="page-header">
+          <div>
+            <div class="dashboard-kicker">Your public identity</div>
+            <h2>Edit profile</h2>
+            <div class="section-subtitle">Keep your contact details and client profile up to date.</div>
+          </div>
+          <div class="inline-actions">
+            <a class="btn btn-secondary" href="client-profile.html">Cancel</a>
+          </div>
+        </div>
+
+        <div class="edit-profile-grid">
+          <section class="card edit-profile-card" id="client-profile-form">
+            <div class="edit-profile-section-heading"><div><div class="profile-eyebrow">Profile photo</div><h3>Make it personal</h3></div><span class="profile-status">Visible</span></div>
+            <div class="edit-profile-avatar">
+              <span id="user-avatar-preview" data-account-initials>C</span>
+              <div>
+                <strong data-account-name>Client</strong>
+                <small>JPG or PNG up to 5 MB</small>
+              </div>
+              <input type="file" id="userPhotoInput" accept="image/*" hidden aria-label="Upload profile photo" />
+              <label class="btn btn-secondary" for="userPhotoInput" style="cursor: pointer;">Add photo</label>
+            </div>
+            <div class="form-grid edit-profile-form">
+              <div>
+                <label class="label" for="display-name">Display name</label>
+                <input class="input" id="display-name" value="Client" />
+              </div>
+              <div>
+                <label class="label" for="location">Location</label>
+                <input class="input" id="location" value="Davao del Sur" />
+              </div>
+              <div class="full">
+                <label class="label" for="profile-email">Email</label>
+                <input class="input" id="profile-email" type="email" value="ava@example.com" readonly />
+              </div>
+              <div class="full">
+                <label class="label" for="profile-bio">About you</label>
+                <textarea class="textarea" id="profile-bio" rows="5">Planning intimate events, private dinners, and community gatherings with a refined taste for live music.</textarea>
+              </div>
+              <div>
+                <label class="label" for="event-types">Favorite event type</label>
+                <select class="select" id="event-types"><option>Private dinners</option><option>Weddings</option><option>Birthdays</option><option>Corporate events</option><option>Festivals</option></select>
+              </div>
+              <div>
+                <label class="label" for="music-genre">Favorite music genre</label>
+                <select class="select" id="music-genre"><option>Jazz</option><option>Indie pop</option><option>Acoustic</option><option>Hip-hop</option><option>Classical</option></select>
+              </div>
+              <div class="full edit-profile-preference">
+                <div><strong>Preferred contact</strong><small>How musicians should reach you about a booking.</small></div>
+                <select class="select" id="contact-preference" aria-label="Preferred contact method"><option>GigFinder messages</option><option>Email</option><option>Either option</option></select>
+              </div>
+              <div class="full edit-profile-preference">
+                <div><strong>Public profile visibility</strong><small>Allow artists to discover your profile when reviewing a request.</small></div>
+                <label class="switch"><input type="checkbox" checked /><span class="slider"></span></label>
+              </div>
+              <div class="full edit-profile-actions">
+                <a class="btn btn-secondary" href="client-profile.html">Cancel</a>
+                <button class="btn btn-primary" type="button" data-save-profile>Save profile</button>
+              </div>
+              <p class="full" data-api-status role="status"></p>
+            </div>
+          </section>
+
+          <aside class="card edit-profile-note">
+            <div class="profile-eyebrow">Profile visibility</div>
+            <h3>Make your profile feel like you.</h3>
+            <p class="muted">Your name, location, and bio help artists understand who they are booking for.</p>
+            <div class="edit-profile-check"><span>✓</span><span>Visible to booked musicians</span></div>
+            <div class="edit-profile-check"><span>✓</span><span>Used in booking conversations</span></div>
+            <div class="edit-profile-preview"><div class="profile-eyebrow">Preview</div><strong data-account-name>Client</strong><span>Davao del Sur · Private dinners</span><p>Planning intimate events, private dinners, and community gatherings.</p></div>
+          </aside>
+        </div>
+      </main>
+    </div>
+    <script src="src/api.js"></script>
+    <script src="script.js?v=client-identity-20261208"></script>
+  </body>
+</html>

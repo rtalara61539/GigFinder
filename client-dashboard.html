@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GigFinder — Client Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="client-dashboard-page">
+    <div class="app-shell">
+      <header class="topbar">
+        <a href="index.html" class="brand">
+          <span class="brand-mark"><img src="src/img/GigFinder%20Logo%20Design.png" alt="GigFinder logo" /></span>
+          <span>Client dashboard</span>
+        </a>
+        <div class="topbar-actions">
+          <button class="icon-pill mobile-only" data-nav-toggle>☰</button>
+          <a class="icon-pill hide-mobile" href="messages.html">Messages</a>
+          <a class="icon-pill hide-mobile" href="notifications.html">Alerts</a>
+          <a class="avatar-pill" href="client-profile.html"><span class="avatar" data-account-initials>C</span><span data-account-name>Client</span></a>
+        </div>
+      </header>
+
+      <div class="layout">
+        <aside class="sidebar">
+          <div class="sidebar-section-label">Workspace</div>
+          <div class="nav-list">
+            <a class="nav-link active" href="client-dashboard.html"><span class="nav-icon" aria-hidden="true">⌂</span><span>Dashboard</span></a>
+            <a class="nav-link" href="nearby-musicians.html"><span class="nav-icon" aria-hidden="true">⌖</span><span>Nearby Musicians</span></a>
+            <a class="nav-link" href="booking.html"><span class="nav-icon" aria-hidden="true">＋</span><span>Book</span></a>
+            <a class="nav-link" href="booking-history.html"><span class="nav-icon" aria-hidden="true">▤</span><span>Booking history</span></a>
+            <a class="nav-link" href="messages.html"><span class="nav-icon" aria-hidden="true">✉</span><span>Messages</span></a>
+            <a class="nav-link" href="notifications.html"><span class="nav-icon" aria-hidden="true">!</span><span>Notifications</span></a>
+            <a class="nav-link" href="client-analytics.html"><span class="nav-icon" aria-hidden="true">◔</span><span>Analytics</span></a>
+          </div>
+          <div class="sidebar-account-card">
+            <div class="sidebar-account-links">
+              <a class="nav-link" href="settings.html"><span class="nav-icon" aria-hidden="true">⚙</span><span>Settings</span></a>
+            </div>
+          </div>
+        </aside>
+
+        <main class="page dashboard-content">
+          <div class="page-header dashboard-header">
+            <div>
+              <div class="dashboard-kicker">Your week at a glance</div>
+              <h2>Client dashboard</h2>
+              <div class="section-subtitle">A calm place to keep your next event moving.</div>
+            </div>
+            <div class="inline-actions">
+              <a class="btn btn-secondary" href="booking.html">New booking</a>
+            </div>
+          </div>
+
+          <div class="dashboard-summary" aria-label="Booking summary">
+            <div class="summary-card summary-card-accent">
+              <div class="summary-label">Next event</div>
+              <strong>Private Birthday</strong>
+              <span>October 12 · Sulop </span>
+            </div>
+            <div class="summary-card">
+              <div class="summary-label">Active bookings</div>
+              <strong>1 event</strong>
+              <span>Everything is confirmed</span>
+            </div>
+            <div class="summary-card">
+              <div class="summary-label">Saved artists</div>
+              <strong>12 artists</strong>
+              <span>Ready when inspiration strikes</span>
+            </div>
+          </div>
+
+          <div class="card trend-panel">
+            <div class="section-heading">
+              <div>
+                <h3>Trending musicians</h3>
+                <div class="section-subtitle">Ranked by verified booking activity, then recent registrations.</div>
+              </div>
+              <span class="trend-pill">Database ranked</span>
+            </div>
+
+            <div class="top-musician-list" id="trending-musician-list" aria-live="polite" aria-busy="true">
+              <p class="muted small" role="status">Loading registered musicians...</p>
+            </div>
+          </div>
+
+          <div class="card bookings-panel">
+            <div class="section-heading">
+              <div>
+                <h3>Upcoming bookings</h3>
+                <div class="section-subtitle">Summary of your next events</div>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="bookings-table">
+                <thead>
+                  <tr>
+                    <th>Event</th>
+                    <th>Date</th>
+                    <th>Performer</th>
+                    <th>Location</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="bookings-list"></tbody>
+              </table>
+            </div>
+
+            <div class="muted small" id="no-bookings-msg" style="display:none;">No upcoming bookings.</div>
+            <p class="muted small" id="booking-list-status" role="status"></p>
+          </div>
+
+        </main>
+      </div>
+    </div>
+    <script src="src/api.js?v=account-name-20261208"></script>
+    <script src="src/client-dashboard.js?v=database-trending-20261208"></script>
+    <script src="script.js?v=client-dashboard-identity-20261208"></script>
+  </body>
+</html>

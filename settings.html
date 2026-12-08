@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GigFinder — Settings</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a href="index.html" class="brand">
+          <span class="brand-mark"><img src="src/img/GigFinder%20Logo%20Design.png" alt="GigFinder logo" /></span>
+          <span>GigFinder</span>
+        </a>
+        <div class="topbar-actions">
+          <a class="icon-pill hide-mobile" href="client-profile.html">Profile</a>
+          <a class="avatar-pill" href="client-profile.html"><span class="avatar">AC</span><span>Ava</span></a>
+        </div>
+      </header>
+
+      <main class="page">
+        <div class="page-header">
+          <div>
+            <h2>Settings</h2>
+            <div class="section-subtitle">Control your experience and preferences.</div>
+          </div>
+          <div class="inline-actions">
+            <a class="btn btn-secondary" href="client-dashboard.html">Dashboard</a>
+          </div>
+        </div>
+        <div class="settings-single-column">
+          <div class="card">
+            <h3>Notifications</h3>
+            <div class="toggle-card"><span>Push notifications</span><label class="switch"><input type="checkbox" checked /><span class="slider"></span></label></div>
+            <div class="toggle-card"><span>Weekly digest</span><label class="switch"><input type="checkbox" checked /><span class="slider"></span></label></div>
+          </div>
+          <div class="card settings-card-block">
+            <div class="settings-card-heading"><div><div class="profile-eyebrow">Your booking experience</div><h3>Booking preferences</h3></div><span class="settings-card-mark">◷</span></div>
+            <div class="settings-form-row"><label class="label" for="event-location">Default event location</label><input class="input" id="event-location" value="Digos City" /></div>
+            <div class="settings-form-row"><label class="label" for="budget-range">Typical budget range</label><select class="select" id="budget-range"><option>₱2,000 - ₱5,000</option><option>₱5,000 - ₱10,000</option><option>₱10,000+</option></select></div>
+          </div>
+          <div class="card settings-card-block">
+            <div class="settings-card-heading"><div><div class="profile-eyebrow">Your control</div><h3>Privacy</h3></div><span class="settings-card-mark">◎</span></div>
+            <div class="toggle-card"><span>Allow direct messages</span><label class="switch"><input type="checkbox" checked /><span class="slider"></span></label></div>
+            <div class="toggle-card"><span>Show activity status</span><label class="switch"><input type="checkbox" checked /><span class="slider"></span></label></div>
+          </div>
+          <div class="card settings-card-block">
+            <div class="settings-card-heading"><div><div class="profile-eyebrow">Account protection</div><h3>Security</h3></div><span class="settings-card-mark">⌁</span></div>
+            <div class="settings-action-row"><div><strong>Password</strong><span class="muted">Last changed 3 months ago</span></div><button class="btn btn-secondary" type="button">Change password</button></div>
+            <div class="settings-action-row"><div><strong>Two-factor authentication</strong><span class="muted">Add another layer of protection</span></div><button class="btn btn-secondary" type="button">Set up</button></div>
+          </div>
+          <div class="card settings-card-block settings-support-card">
+            <div><div class="profile-eyebrow">Need a hand?</div><h3>Support</h3><p class="muted">Find answers or contact the GigFinder team.</p></div>
+            <div class="inline-actions"><a class="btn btn-secondary" href="messages.html">Contact support</a><a class="btn btn-secondary" href="notifications.html">Help center</a></div>
+          </div>
+        </div>
+      </main>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>

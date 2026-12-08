@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GigFinder — System Analytics</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="analytics-page analytics-admin-page">
+    <div class="app-shell analytics-shell">
+      <header class="topbar analytics-topbar">
+        <a href="index.html" class="brand">
+          <span class="brand-mark"><img src="src/img/GigFinder%20Logo%20Design.png" alt="GigFinder logo" /></span>
+          <span>GigFinder</span>
+        </a>
+        <div class="topbar-actions">
+          <button class="icon-pill mobile-only" data-nav-toggle aria-label="Toggle navigation">☰</button>
+          <a class="icon-pill hide-mobile" href="admin-dashboard.html">Overview</a>
+          <a class="icon-pill hide-mobile" href="admin-bookings.html">Bookings</a>
+          <a class="avatar-pill" href="settings.html"><span class="avatar">AD</span><span>Admin</span></a>
+        </div>
+      </header>
+
+      <div class="layout analytics-layout">
+        <aside class="sidebar analytics-sidebar">
+          <div class="sidebar-section-label">Admin</div>
+          <div class="nav-list">
+            <a class="nav-link" href="admin-dashboard.html"><span class="nav-icon" aria-hidden="true">⌂</span><span>Overview</span></a>
+            <a class="nav-link active" href="admin-analytics.html"><span class="nav-icon" aria-hidden="true">◎</span><span>System Analytics</span></a>
+            <a class="nav-link" href="admin-review-queue.html"><span class="nav-icon" aria-hidden="true">✓</span><span>Review Queue</span></a>
+            <a class="nav-link" href="admin-members.html"><span class="nav-icon" aria-hidden="true">◉</span><span>Members</span></a>
+            <a class="nav-link" href="admin-bookings.html"><span class="nav-icon" aria-hidden="true">✦</span><span>Bookings</span></a>
+          </div>
+        </aside>
+
+        <main class="page analytics-page-main">
+          <div class="page-header analytics-header">
+            <div>
+              <div class="dashboard-kicker">Platform performance</div>
+              <h2>System Analytics</h2>
+              <div class="section-subtitle">Monitor the GigFinder marketplace across bookings, user activity, genres, and locations.</div>
+            </div>
+            <div class="inline-actions">
+              <button class="btn btn-secondary" type="button">Export Report</button>
+              <button class="btn btn-primary" type="button">Generate Analytics</button>
+            </div>
+          </div>
+
+          <div class="data-pipeline" aria-label="Data pipeline">
+            <span>Data Collection</span>
+            <span aria-hidden="true">↓</span>
+            <span>Data Processing</span>
+            <span aria-hidden="true">↓</span>
+            <span>Data Analysis</span>
+            <span aria-hidden="true">↓</span>
+            <span>Data Visualization</span>
+            <span aria-hidden="true">↓</span>
+            <span>Decision Making</span>
+          </div>
+
+          <p id="analytics-status" class="muted small" role="status" aria-live="polite">Loading analytics from MySQL...</p>
+          <div class="stats-grid analytics-summary-grid admin-overview-grid">
+            <div class="stat-card analytics-stat-card">
+              <div class="stat-icon" id="analytics-users-icon">0</div>
+              <div>
+                <div class="label">Total Users</div>
+                <div class="value" id="analytics-users">0</div>
+              </div>
+            </div>
+            <div class="stat-card analytics-stat-card">
+              <div class="stat-icon accent-green" id="analytics-clients-icon">0</div>
+              <div>
+                <div class="label">Registered Clients</div>
+                <div class="value" id="analytics-clients">0</div>
+              </div>
+            </div>
+            <div class="stat-card analytics-stat-card">
+              <div class="stat-icon accent-blue" id="analytics-active-clients-icon">0</div>
+              <div>
+                <div class="label">Active Clients</div>
+                <div class="value" id="analytics-active-clients">0</div>
+              </div>
+            </div>
+            <div class="stat-card analytics-stat-card">
+              <div class="stat-icon accent-purple" id="analytics-musicians-icon">0</div>
+              <div>
+                <div class="label">Individual Musicians</div>
+                <div class="value" id="analytics-musicians">0</div>
+              </div>
+            </div>
+            <div class="stat-card analytics-stat-card">
+              <div class="stat-icon accent-blue" id="analytics-bands-icon">0</div>
+              <div>
+                <div class="label">Registered Bands</div>
+                <div class="value" id="analytics-bands">0</div>
+              </div>
+            </div>
+            <div class="stat-card analytics-stat-card">
+              <div class="stat-icon accent-green" id="analytics-members-icon">0</div>
+              <div>
+                <div class="label">Individual Band Members</div>
+                <div class="value" id="analytics-members">0</div>
+              </div>
+            </div>
+            <div class="stat-card analytics-stat-card">
+              <div class="stat-icon accent-amber" id="analytics-bookings-icon">0</div>
+              <div>
+                <div class="label">Total Bookings</div>
+                <div class="value" id="analytics-bookings">0</div>
+              </div>
+            </div>
+            <div class="stat-card analytics-stat-card">
+              <div class="stat-icon accent-purple" id="analytics-accepted-icon">0</div>
+              <div>
+                <div class="label">Accepted Bookings</div>
+                <div class="value" id="analytics-accepted">0</div>
+              </div>
+            </div>
+            <div class="stat-card analytics-stat-card">
+              <div class="stat-icon accent-blue" id="analytics-completed-icon">0</div>
+              <div>
+                <div class="label">Completed Gigs</div>
+                <div class="value" id="analytics-completed">0</div>
+              </div>
+            </div>
+            <div class="stat-card analytics-stat-card">
+              <div class="stat-icon accent-danger" id="analytics-pending-icon">0</div>
+              <div>
+                <div class="label">Pending Bookings</div>
+                <div class="value" id="analytics-pending">0</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="analytics-grid two-col">
+            <section class="card analytics-card chart-card">
+              <div class="section-heading analytics-heading">
+                <div>
+                  <h3>Bookings Per Musician</h3>
+                  <div class="section-subtitle">Booking counts from the bookings table only</div>
+                </div>
+                <span class="badge">Ranking</span>
+              </div>
+              <div class="bar-chart" id="analytics-bookings-per-musician" aria-label="Bookings per musician bar chart"></div>
+            </section>
+
+            <section class="card analytics-card chart-card">
+              <div class="section-heading analytics-heading">
+                <div>
+                  <h3>Booking Trends</h3>
+                  <div class="section-subtitle">Overall monthly booking activity</div>
+                </div>
+              </div>
+              <ul class="location-list" id="analytics-booking-months"></ul>
+            </section>
+          </div>
+
+          <div class="analytics-grid two-col">
+            <section class="card analytics-card">
+              <div class="section-heading analytics-heading">
+                <div>
+                  <h3>Client Registration Trends</h3>
+                  <div class="section-subtitle">New client accounts by registration month</div>
+                </div>
+              </div>
+              <ul class="location-list" id="analytics-client-registration-months"></ul>
+            </section>
+
+            <section class="card analytics-card">
+              <div class="section-heading analytics-heading">
+                <div>
+                  <h3>Most Active Clients</h3>
+                  <div class="section-subtitle">Ranked only by actual booking request records</div>
+                </div>
+              </div>
+              <ul class="location-list" id="analytics-client-bookings"></ul>
+            </section>
+          </div>
+
+          <div class="analytics-grid three-col">
+            <section class="card analytics-card">
+              <div class="section-heading analytics-heading">
+                <div>
+                  <h3>Most Common Musician Genres</h3>
+                  <div class="section-subtitle">Counts from registered active musician profiles</div>
+                </div>
+              </div>
+                  <ul class="location-list" id="analytics-genres"></ul>
+            </section>
+
+            <section class="card analytics-card">
+              <div class="section-heading analytics-heading">
+                <div>
+                  <h3>Performer Type Distribution</h3>
+                  <div class="section-subtitle">Active musician profile counts by type</div>
+                </div>
+              </div>
+              <ul class="location-list" id="analytics-performer-types"></ul>
+            </section>
+
+            <section class="card analytics-card">
+              <div class="section-heading analytics-heading">
+                <div>
+                  <h3>Booking Status Analytics</h3>
+                  <div class="section-subtitle">Current request lifecycle</div>
+                </div>
+              </div>
+              <div>
+                <p>Total recorded bookings: <strong id="analytics-status-total">0</strong></p>
+                <ul class="location-list" id="analytics-booking-statuses"></ul>
+              </div>
+            </section>
+          </div>
+
+          <div class="analytics-grid two-col">
+            <section class="card analytics-card map-card-panel">
+              <div class="section-heading analytics-heading">
+                <div>
+                  <h3>Musician Distribution by Location</h3>
+                  <div class="section-subtitle">Active profiles grouped by saved municipality</div>
+                </div>
+              </div>
+              <ul class="location-list" id="analytics-locations"></ul>
+            </section>
+
+            <section class="card analytics-card">
+              <div class="section-heading analytics-heading">
+                <div>
+                  <h3>Band Membership</h3>
+                  <div class="section-subtitle">Registered members per band profile</div>
+                </div>
+              </div>
+              <ul class="location-list" id="analytics-members-per-band"></ul>
+            </section>
+          </div>
+
+          <section class="card analytics-card table-card">
+            <div class="section-heading analytics-heading">
+              <div>
+                <h3>Top Performing Musicians</h3>
+                <div class="section-subtitle">Performance ranking for administrators</div>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="bookings-table analytics-table">
+                <thead>
+                  <tr>
+                    <th>Musician</th>
+                    <th>Performer type</th>
+                    <th>Booking requests</th>
+                    <th>Accepted</th>
+                    <th>Completed</th>
+                  </tr>
+                </thead>
+                <tbody id="analytics-top-musicians"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="card analytics-card filter-card">
+            <div class="section-heading analytics-heading">
+              <div>
+                <h3>Data Definitions</h3>
+                <div class="section-subtitle">Metrics are queried from current GigFinder database records.</div>
+              </div>
+            </div>
+            <p class="muted">Registered musicians exclude band profiles; bands are counted from linked band records. Member totals come from band_members. Booking counts and trends use booking records and do not infer activity from profile data.</p>
+          </section>
+        </main>
+      </div>
+    </div>
+    <script src="src/api.js?v=database-analytics-20261208"></script>
+    <script src="script.js?v=database-analytics-20261208"></script>
+    <script src="src/admin-analytics.js?v=client-analytics-20261208"></script>
+  </body>
+</html>

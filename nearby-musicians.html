@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GigFinder — Discover Musicians</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="discover-body">
+    <div class="app-shell discover-app-shell">
+      <header class="topbar discover-topbar">
+        <a href="index.html" class="brand discover-brand">
+          <span class="brand-mark"><img src="src/img/GigFinder%20Logo%20Design.png" alt="GigFinder logo" width="44" height="44" /></span>
+          <span>GigFinder</span>
+        </a>
+        <nav class="topbar-actions discover-actions">
+          <a class="icon-pill hide-mobile" href="nearby-musicians.html">Discover</a>
+          <a class="icon-pill hide-mobile" href="client-dashboard.html">Dashboard</a>
+          <a class="btn btn-primary" href="booking.html">Book a Gig</a>
+        </nav>
+      </header>
+
+      <main class="discover-shell">
+        <section class="card" aria-labelledby="directory-title">
+          <div class="section-heading">
+            <div>
+              <h2 id="directory-title">Find a local performer</h2>
+              <div class="section-subtitle">Browse registered musician and band profiles in Davao del Sur.</div>
+            </div>
+          </div>
+          <form id="musician-directory-filters" class="form-grid">
+            <div>
+              <label class="label" for="directory-search">Name or keyword</label>
+              <input class="input" id="directory-search" name="search" maxlength="100" />
+            </div>
+            <div>
+              <label class="label" for="directory-genre">Genre</label>
+              <input class="input" id="directory-genre" name="genre" maxlength="100" />
+            </div>
+            <div>
+              <label class="label" for="directory-performer-type">Performer type</label>
+              <select class="select" id="directory-performer-type" name="performer_type">
+                <option value="">All performer types</option>
+                <option value="band">Band</option>
+                <option value="singer">Singer</option>
+                <option value="instrumentalist">Instrumentalist</option>
+                <option value="solo">Solo</option>
+                <option value="duo">Duo</option>
+                <option value="trio">Trio</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+            <div>
+              <label class="label" for="directory-location">Municipality or location</label>
+              <input class="input" id="directory-location" name="location" maxlength="100" />
+            </div>
+            <div class="full">
+              <button class="btn btn-primary" type="submit">Search performers</button>
+            </div>
+          </form>
+        </section>
+
+        <p id="directory-status" class="muted small" role="status" aria-live="polite"></p>
+        <section class="artist-grid" data-directory-grid aria-label="Registered musicians and bands"></section>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="src/api.js?v=database-directory-20261208"></script>
+    <script src="src/bands.js?v=database-directory-20261208"></script>
+  </body>
+</html>

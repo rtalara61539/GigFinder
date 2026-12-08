@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GigFinder — Booking History</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a href="index.html" class="brand"><span class="brand-mark"><img src="src/img/GigFinder%20Logo%20Design.png" alt="GigFinder logo" /></span><span>GigFinder</span></a>
+        <div class="topbar-actions"><a class="icon-pill" href="index.html">Home</a></div>
+      </header>
+      <main class="page">
+        <div class="page-header"><div><h2>Booking history</h2><div class="section-subtitle">Pending, confirmed, completed, declined, and cancelled records.</div></div></div>
+        <div class="card" style="margin-bottom:14px; display:flex; gap:10px; flex-wrap:wrap;">
+          <input id="booking-history-search" class="input" type="search" placeholder="Search bookings" style="max-width:280px;" />
+          <select id="booking-history-filter" class="select" style="max-width:220px;">
+            <option value="all">All statuses</option>
+            <option value="pending">Pending</option>
+            <option value="accepted">Confirmed</option>
+            <option value="completed">Completed</option>
+            <option value="declined">Declined</option>
+            <option value="cancelled">Cancelled</option>
+          </select>
+          <select id="booking-history-sort" class="select" style="max-width:220px;">
+            <option value="newest">Newest date</option>
+            <option value="oldest">Oldest date</option>
+          </select>
+        </div>
+        <div class="card table-wrap">
+          <table class="bookings-table">
+            <thead><tr><th>Event</th><th>Date / time</th><th>Venue</th><th>Musician / client</th><th>Amount</th><th>Status</th><th>Payment</th><th>Cancellation reason</th><th>Action</th></tr></thead>
+            <tbody id="booking-history-list"></tbody>
+          </table>
+        </div>
+        <div class="card" style="margin-top:14px;">
+          <h3>Rescheduling history</h3>
+          <div id="reschedule-history-list" aria-live="polite"></div>
+          <p class="muted" id="reschedule-history-status" role="status"></p>
+        </div>
+        <p class="muted" id="booking-history-status" role="status">Loading booking records...</p>
+      </main>
+    </div>
+    <script src="src/api.js"></script>
+  </body>
+</html>

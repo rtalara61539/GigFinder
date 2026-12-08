@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GigFinder — Musician Schedule</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a href="index.html" class="brand"><span class="brand-mark"><img src="src/img/GigFinder%20Logo%20Design.png" alt="GigFinder logo" /></span><span>GigFinder</span></a>
+        <div class="topbar-actions"><a class="icon-pill" href="musician-dashboard.html">Dashboard</a></div>
+      </header>
+      <main class="page">
+        <div class="page-header"><div><h2>Schedule manager</h2><div class="section-subtitle">Manage availability and unavailable time slots. Confirmed bookings are protected.</div></div></div>
+        <div class="grid-2">
+          <section class="card" aria-label="Schedule calendar">
+            <div class="panel-heading-row">
+              <button class="btn" id="calendar-prev" type="button" aria-label="Previous month">‹</button>
+              <strong id="calendar-heading">Schedule</strong>
+              <button class="btn" id="calendar-next" type="button" aria-label="Next month">›</button>
+            </div>
+            <div id="schedule-calendar" class="calendar" style="margin-top:12px;"></div>
+          </section>
+          <form class="card" id="schedule-form">
+            <div class="form-grid">
+              <div><label class="label" for="schedule-date">Date</label><input class="input" id="schedule-date" type="date" required /></div>
+              <div><label class="label" for="schedule-type">Type</label><select class="select" id="schedule-type"><option value="available">Available</option><option value="unavailable">Unavailable</option></select></div>
+              <div><label class="label" for="schedule-start">Start time</label><input class="input" id="schedule-start" type="time" /></div>
+              <div><label class="label" for="schedule-end">End time</label><input class="input" id="schedule-end" type="time" /></div>
+              <div class="full"><label class="label" for="schedule-notes">Notes</label><input class="input" id="schedule-notes" maxlength="500" placeholder="Optional note" /></div>
+            </div>
+            <button class="btn btn-primary" type="submit" style="margin-top:12px;">Save schedule</button>
+            <p class="muted" id="schedule-status" role="status"></p>
+          </form>
+          <section id="schedule-list" aria-live="polite" style="display:flex; flex-direction:column; gap:10px;"></section>
+        </div>
+      </main>
+    </div>
+    <script src="src/api.js"></script>
+  </body>
+</html>

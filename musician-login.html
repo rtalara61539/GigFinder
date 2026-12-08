@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GigFinder — Musician Login</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a href="index.html" class="brand">
+          <span class="brand-mark"><img src="src/img/GigFinder%20Logo%20Design.png" alt="GigFinder logo" /></span>
+          <span>GigFinder</span>
+        </a>
+        <div class="topbar-actions">
+          <a class="icon-pill hide-mobile" href="login.html">Client / general login</a>
+          <a class="icon-pill" href="register.html">Create musician account</a>
+        </div>
+      </header>
+
+      <main class="page">
+        <div class="grid-2">
+          <section class="card">
+            <div class="dashboard-kicker">Musician workspace</div>
+            <h2>Musician sign in</h2>
+            <p class="lead">Sign in with a musician account to manage bookings, availability, and schedule.</p>
+            <form class="form-card" id="musician-login-form" style="margin-top:16px;">
+              <div class="form-grid">
+                <div class="full">
+                  <label class="label" for="musician-login-email">Email</label>
+                  <input class="input" id="musician-login-email" name="email" type="email" autocomplete="email" required placeholder="musician@example.com" />
+                </div>
+                <div class="full">
+                  <label class="label" for="musician-login-password">Password</label>
+                  <input class="input" id="musician-login-password" name="password" type="password" autocomplete="current-password" required placeholder="••••••••" />
+                </div>
+                <p class="full" data-api-status role="alert"></p>
+                <div class="full">
+                  <button class="btn btn-primary" type="submit">Sign in to musician workspace</button>
+                </div>
+              </div>
+            </form>
+          </section>
+
+          <section class="card">
+            <h3>Musician tools</h3>
+            <p class="lead">After signing in, you can:</p>
+            <ul class="muted">
+              <li>Review and respond to booking requests</li>
+              <li>Manage available and unavailable dates</li>
+              <li>View confirmed bookings on your schedule</li>
+              <li>Track complete booking history</li>
+            </ul>
+            <a class="btn btn-secondary" href="register.html" style="margin-top:12px;">Create a musician account</a>
+          </section>
+        </div>
+      </main>
+    </div>
+    <script src="src/api.js"></script>
+  </body>
+</html>

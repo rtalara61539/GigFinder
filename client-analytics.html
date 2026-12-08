@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GigFinder — Client Analytics</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="analytics-page analytics-client-page">
+    <div class="app-shell analytics-shell">
+      <header class="topbar analytics-topbar">
+        <a href="index.html" class="brand">
+          <span class="brand-mark"><img src="src/img/GigFinder%20Logo%20Design.png" alt="GigFinder logo" /></span>
+          <span>GigFinder</span>
+        </a>
+        <div class="topbar-actions">
+          <button class="icon-pill mobile-only" data-nav-toggle aria-label="Toggle navigation">☰</button>
+          <a class="icon-pill hide-mobile" href="client-dashboard.html">Dashboard</a>
+          <a class="icon-pill hide-mobile" href="messages.html">Messages</a>
+          <a class="avatar-pill" href="client-profile.html"><span class="avatar">AC</span><span>Ava</span></a>
+        </div>
+      </header>
+
+      <div class="layout analytics-layout">
+        <aside class="sidebar analytics-sidebar">
+          <div class="sidebar-section-label">Analytics</div>
+          <div class="nav-list">
+            <a class="nav-link" href="client-dashboard.html"><span class="nav-icon" aria-hidden="true">⌂</span><span>Dashboard</span></a>
+            <a class="nav-link active" href="client-analytics.html"><span class="nav-icon" aria-hidden="true">◎</span><span>My Booking Analytics</span></a>
+            <a class="nav-link" href="booking.html"><span class="nav-icon" aria-hidden="true">＋</span><span>Book</span></a>
+            <a class="nav-link" href="messages.html"><span class="nav-icon" aria-hidden="true">✉</span><span>Messages</span></a>
+            <a class="nav-link" href="settings.html"><span class="nav-icon" aria-hidden="true">⚙</span><span>Settings</span></a>
+          </div>
+        </aside>
+
+        <main class="page analytics-page-main">
+          <div class="page-header analytics-header">
+            <div>
+              <div class="dashboard-kicker">Data-driven event planning</div>
+              <h2>My Booking Analytics</h2>
+              <div class="section-subtitle">Track request patterns, booking behavior, and favorite performers for smarter event planning.</div>
+            </div>
+            <div class="inline-actions">
+              <button class="btn btn-secondary" type="button">Export Report</button>
+            </div>
+          </div>
+
+          <div class="data-pipeline" aria-label="Data pipeline">
+            <span>Data Collection</span>
+            <span aria-hidden="true">↓</span>
+            <span>Data Processing</span>
+            <span aria-hidden="true">↓</span>
+            <span>Data Analysis</span>
+            <span aria-hidden="true">↓</span>
+            <span>Data Visualization</span>
+            <span aria-hidden="true">↓</span>
+            <span>Decision Making</span>
+          </div>
+
+          <div class="stats-grid analytics-summary-grid">
+            <div class="stat-card analytics-stat-card">
+              <div class="stat-icon">12</div>
+              <div>
+                <div class="label">Total Booking Requests</div>
+                <div class="value">12</div>
+              </div>
+            </div>
+            <div class="stat-card analytics-stat-card">
+              <div class="stat-icon accent-purple">8</div>
+              <div>
+                <div class="label">Confirmed Bookings</div>
+                <div class="value">8</div>
+              </div>
+            </div>
+            <div class="stat-card analytics-stat-card">
+              <div class="stat-icon accent-blue">6</div>
+              <div>
+                <div class="label">Completed Events</div>
+                <div class="value">6</div>
+              </div>
+            </div>
+            <div class="stat-card analytics-stat-card">
+              <div class="stat-icon accent-danger">2</div>
+              <div>
+                <div class="label">Cancelled Bookings</div>
+                <div class="value">2</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="analytics-grid two-col">
+            <section class="card analytics-card chart-card">
+              <div class="section-heading analytics-heading">
+                <div>
+                  <h3>Booking History</h3>
+                  <div class="section-subtitle">Booking activity by month</div>
+                </div>
+                <span class="badge">Sample data</span>
+              </div>
+              <svg viewBox="0 0 520 220" class="line-chart" aria-label="Client booking history by month">
+                <g class="grid-lines">
+                  <line x1="40" y1="20" x2="480" y2="20" />
+                  <line x1="40" y1="70" x2="480" y2="70" />
+                  <line x1="40" y1="120" x2="480" y2="120" />
+                  <line x1="40" y1="170" x2="480" y2="170" />
+                </g>
+                <polyline points="50,150 120,120 190,90 260,135 330,80 400,105 470,115" />
+                <g class="chart-points">
+                  <circle cx="50" cy="150" r="5" />
+                  <circle cx="120" cy="120" r="5" />
+                  <circle cx="190" cy="90" r="5" />
+                  <circle cx="260" cy="135" r="5" />
+                  <circle cx="330" cy="80" r="5" />
+                  <circle cx="400" cy="105" r="5" />
+                  <circle cx="470" cy="115" r="5" />
+                </g>
+                <g class="axis-labels">
+                  <text x="45" y="205">Jan</text>
+                  <text x="118" y="205">Feb</text>
+                  <text x="188" y="205">Mar</text>
+                  <text x="260" y="205">Apr</text>
+                  <text x="330" y="205">May</text>
+                  <text x="400" y="205">Jun</text>
+                </g>
+              </svg>
+              <div class="chart-legend">
+                <span><i class="legend-dot purple"></i> Booking requests</span>
+              </div>
+            </section>
+
+            <section class="card analytics-card">
+              <div class="section-heading analytics-heading">
+                <div>
+                  <h3>Music Genre Preference</h3>
+                  <div class="section-subtitle">Most selected genres</div>
+                </div>
+              </div>
+              <div class="donut-wrap">
+                <div class="donut-chart" style="--chart: conic-gradient(#8b5cf6 0 41%, #34d399 41% 65%, #fbbf24 65% 82%, #f97316 82% 100%);">
+                  <div class="donut-center">
+                    <strong>8</strong>
+                    <span>Most selected</span>
+                  </div>
+                </div>
+                <ul class="legend-list">
+                  <li><span class="legend-swatch purple"></span> Pop — 8</li>
+                  <li><span class="legend-swatch green"></span> Acoustic — 5</li>
+                  <li><span class="legend-swatch amber"></span> Rock — 3</li>
+                  <li><span class="legend-swatch orange"></span> R&B — 2</li>
+                </ul>
+              </div>
+            </section>
+          </div>
+
+          <div class="analytics-grid three-col">
+            <section class="card analytics-card">
+              <div class="section-heading analytics-heading">
+                <div>
+                  <h3>Performer Type Preference</h3>
+                  <div class="section-subtitle">Preferred performer profiles</div>
+                </div>
+              </div>
+              <div class="stacked-metrics">
+                <div class="metric-row"><span>Band</span><strong>40%</strong></div>
+                <div class="progress"><span style="width: 40%;"></span></div>
+                <div class="metric-row"><span>Singer</span><strong>28%</strong></div>
+                <div class="progress"><span style="width: 28%; background: #34d399;"></span></div>
+                <div class="metric-row"><span>Guitarist</span><strong>20%</strong></div>
+                <div class="progress"><span style="width: 20%; background: #fbbf24;"></span></div>
+                <div class="metric-row"><span>Instrumentalist</span><strong>12%</strong></div>
+                <div class="progress"><span style="width: 12%; background: #f97316;"></span></div>
+              </div>
+            </section>
+
+            <section class="card analytics-card">
+              <div class="section-heading analytics-heading">
+                <div>
+                  <h3>Booking Location</h3>
+                  <div class="section-subtitle">Frequently selected event locations</div>
+                </div>
+              </div>
+              <ul class="location-list">
+                <li><span>Digos City</span><strong>5</strong></li>
+                <li><span>Bansalan</span><strong>3</strong></li>
+                <li><span>Santa Cruz</span><strong>2</strong></li>
+                <li><span>Padada</span><strong>2</strong></li>
+              </ul>
+            </section>
+
+            <section class="card analytics-card filter-card">
+              <div class="section-heading analytics-heading">
+                <div>
+                  <h3>Filters</h3>
+                  <div class="section-subtitle">Refine booking analytics</div>
+                </div>
+              </div>
+              <div class="filter-row">
+                <label>Date</label>
+                <input type="text" value="This year" />
+              </div>
+              <div class="filter-row">
+                <label>Booking Status</label>
+                <select>
+                  <option>Confirmed</option>
+                  <option>Completed</option>
+                  <option>Cancelled</option>
+                </select>
+              </div>
+              <div class="filter-row">
+                <label>Genre</label>
+                <select>
+                  <option>Pop</option>
+                  <option>Acoustic</option>
+                  <option>Rock</option>
+                  <option>R&B</option>
+                </select>
+              </div>
+            </section>
+          </div>
+
+          <section class="card analytics-card table-card">
+            <div class="section-heading analytics-heading">
+              <div>
+                <h3>Recent Bookings</h3>
+                <div class="section-subtitle">Latest booking activity for the client</div>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="bookings-table analytics-table">
+                <thead>
+                  <tr>
+                    <th>Musician</th>
+                    <th>Event</th>
+                    <th>Date</th>
+                    <th>Location</th>
+                    <th>Booking Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Nova &amp; The Echoes</td>
+                    <td>Birthday Celebration</td>
+                    <td>06 Jun 2026</td>
+                    <td>Digos City</td>
+                    <td class="status-confirmed">Confirmed</td>
+                  </tr>
+                  <tr>
+                    <td>Skyline Duo</td>
+                    <td>Wedding Reception</td>
+                    <td>18 May 2026</td>
+                    <td>Bansalan</td>
+                    <td class="status-confirmed">Confirmed</td>
+                  </tr>
+                  <tr>
+                    <td>Acoustic Bloom</td>
+                    <td>Corporate Event</td>
+                    <td>02 Apr 2026</td>
+                    <td>Santa Cruz</td>
+                    <td class="status-pending">Completed</td>
+                  </tr>
+                  <tr>
+                    <td>Midnight Strings</td>
+                    <td>Private Gathering</td>
+                    <td>10 Mar 2026</td>
+                    <td>Padada</td>
+                    <td class="status-cancelled">Cancelled</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>

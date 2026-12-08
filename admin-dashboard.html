@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GigFinder — Admin Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="admin-dashboard-page">
+    <a href="#main-content" class="skip-to-main">Skip to main content</a>
+    <div class="app-shell">
+      <header class="topbar">
+        <a href="index.html" class="brand">
+          <span class="brand-mark"><img src="src/img/GigFinder%20Logo%20Design.png" alt="GigFinder logo" /></span>
+          <span>GigFinder</span>
+        </a>
+        <div class="topbar-actions">
+          <button class="icon-pill mobile-only" data-nav-toggle aria-label="Toggle navigation">☰</button>
+          <a class="icon-pill hide-mobile" href="notifications.html">Alerts</a>
+          <a class="avatar-pill" href="settings.html"><span class="avatar">AD</span><span>Admin</span></a>
+        </div>
+      </header>
+
+      <div class="layout">
+        <aside class="sidebar">
+          <div class="nav-list">
+            <a class="nav-link active" data-admin-nav href="admin-dashboard.html">Overview</a>
+            <a class="nav-link" data-admin-nav href="admin-review-queue.html">Review queue</a>
+            <a class="nav-link" data-admin-nav href="admin-members.html">Members</a>
+            <a class="nav-link" data-admin-nav href="admin-bookings.html">Bookings</a>
+            <a class="nav-link" href="settings.html">Settings</a>
+          </div>
+        </aside>
+
+        <main class="page" id="main-content">
+          <div class="page-header">
+            <div>
+              <h2>Admin dashboard</h2>
+              <div class="section-subtitle">Keep the marketplace healthy and moving.</div>
+            </div>
+            <div class="inline-actions">
+              <a class="btn btn-secondary" data-admin-nav href="admin-review-queue.html">Review queue</a>
+            </div>
+          </div>
+
+          <div class="stats-grid" id="members">
+            <div class="stat-card">
+              <div class="label">Total members</div>
+              <div class="value">3,248</div>
+              <div class="muted small">+8.4% this month</div>
+            </div>
+            <div class="stat-card">
+              <div class="label">Active bookings</div>
+              <div class="value">186</div>
+              <div class="muted small">24 awaiting confirmation</div>
+            </div>
+            <div class="stat-card">
+              <div class="label">Gross volume</div>
+              <div class="value">₱842k</div>
+              <div class="muted small">+12.6% this month</div>
+            </div>
+            <div class="stat-card">
+              <div class="label">Open reports</div>
+              <div class="value">7</div>
+              <div class="muted small">Needs attention today</div>
+            </div>
+          </div>
+
+          <div class="grid-2 admin-dashboard-grid" style="margin-top: 18px;">
+            <section class="card" id="review-queue">
+              <div class="section-heading">
+                <div>
+                  <h3>Review queue</h3>
+                  <div class="section-subtitle">Items waiting for an admin decision</div>
+                </div>
+                <span class="badge">7 open</span>
+              </div>
+              <div class="admin-list">
+                <div class="admin-list-item">
+                  <div>
+                    <strong>Nova &amp; The Echoes</strong>
+                    <div class="muted small">Profile verification · 18 min ago</div>
+                  </div>
+                  <button class="btn btn-secondary" type="button">Review</button>
+                </div>
+                <div class="admin-list-item">
+                  <div>
+                    <strong>Payment dispute #GF-2048</strong>
+                    <div class="muted small">Ava Chen vs. Skyline Duo · 42 min ago</div>
+                  </div>
+                  <button class="btn btn-secondary" type="button">Open</button>
+                </div>
+                <div class="admin-list-item">
+                  <div>
+                    <strong>Reported message</strong>
+                    <div class="muted small">Community report · 1 hr ago</div>
+                  </div>
+                  <button class="btn btn-secondary" type="button">Inspect</button>
+                </div>
+              </div>
+            </section>
+
+            <section class="card" id="bookings">
+              <div class="section-heading">
+                <div>
+                  <h3>Platform activity</h3>
+                  <div class="section-subtitle">Bookings completed this week</div>
+                </div>
+                <strong class="admin-highlight">+18%</strong>
+              </div>
+              <div class="activity-bars" aria-label="Weekly completed booking activity">
+                <div class="activity-bar"><span style="height: 42%"></span><small>Mon</small></div>
+                <div class="activity-bar"><span style="height: 64%"></span><small>Tue</small></div>
+                <div class="activity-bar"><span style="height: 52%"></span><small>Wed</small></div>
+                <div class="activity-bar"><span style="height: 78%"></span><small>Thu</small></div>
+                <div class="activity-bar"><span style="height: 92%"></span><small>Fri</small></div>
+                <div class="activity-bar"><span style="height: 68%"></span><small>Sat</small></div>
+                <div class="activity-bar"><span style="height: 35%"></span><small>Sun</small></div>
+              </div>
+            </section>
+          </div>
+
+          <section class="card" style="margin-top: 18px;">
+            <div class="section-heading">
+              <div>
+                <h3>Recent member activity</h3>
+                <div class="section-subtitle">The latest changes across GigFinder</div>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="bookings-table">
+                <thead>
+                  <tr>
+                    <th>Member</th>
+                    <th>Role</th>
+                    <th>Activity</th>
+                    <th>When</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Ava Chen</td>
+                    <td>Client</td>
+                    <td>Created a new booking</td>
+                    <td>8 min ago</td>
+                    <td class="status-confirmed">Healthy</td>
+                  </tr>
+                  <tr>
+                    <td>Skyline Duo</td>
+                    <td>Musician</td>
+                    <td>Updated availability</td>
+                    <td>26 min ago</td>
+                    <td class="status-confirmed">Healthy</td>
+                  </tr>
+                  <tr>
+                    <td>Marco Reyes</td>
+                    <td>Musician</td>
+                    <td>Submitted profile for review</td>
+                    <td>1 hr ago</td>
+                    <td class="status-pending">Pending</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>

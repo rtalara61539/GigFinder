@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GigFinder — Musician Profile</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a href="#main-content" class="skip-to-main">Skip to main content</a>
+    <div class="app-shell">
+      <header class="topbar">
+        <a href="nearby-musicians.html" class="brand">
+          <span class="brand-mark"><img src="src/img/GigFinder%20Logo%20Design.png" alt="GigFinder logo" width="44" height="44" /></span>
+          <span>GigFinder</span>
+        </a>
+        <div class="topbar-actions">
+          <a class="icon-pill hide-mobile" href="booking.html">Bookings</a>
+          <button class="icon-pill logout-btn" type="button">Log out</button>
+          <a class="avatar-pill" href="musician-profile.html?view=owner"><span class="avatar">M</span><span>Musician</span></a>
+        </div>
+      </header>
+
+      <main class="page" id="main-content">
+        <p id="musician-profile-status" class="muted small" role="status" aria-live="polite">Loading registered profile...</p>
+        <section class="band-cover" id="bandCover" aria-label="Musician profile header">
+          <div class="band-cover-overlay">
+            <label class="band-logo upload-photo" for="profilePhotoInput" aria-label="Change profile photo">
+              <img id="profilePhotoPreview" src="src/img/development-profile-placeholder.svg" alt="Profile placeholder" width="110" height="110" />
+              <span aria-hidden="true">Upload</span>
+            </label>
+            <input type="file" id="profilePhotoInput" accept="image/*" hidden aria-label="Upload new profile photo" />
+            <div>
+              <p class="pill" id="profile-performer-label">Loading profile type...</p>
+              <h2 id="musician-profile-name">Loading profile...</h2>
+              <p class="lead" id="profile-description">Profile details will load from GigFinder.</p>
+              <div class="musician-profile-actions">
+                <a class="btn btn-secondary edit-profile-btn" href="edit-musician-profile.html">Edit profile</a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div class="profile-hero" style="margin-top: 18px;">
+          <div>
+            <div class="profile-stats">
+              <span class="pill" id="profile-genres">Loading genres...</span>
+              <span class="pill" id="profile-location">Loading location...</span>
+              <span class="pill" id="profile-rate">Loading rate...</span>
+              <span class="pill" id="profile-experience">Loading experience...</span>
+              <span class="pill" id="profile-availability">Loading availability...</span>
+            </div>
+            <div class="section-heading" style="margin: 12px 0 8px;">
+              <div>
+                <strong id="profile-about-heading">Profile details</strong>
+                <div class="section-subtitle" id="profile-about-description">Loading profile information...</div>
+              </div>
+            </div>
+            <div class="chips" id="profile-tags">
+              <a class="chip active profile-book-chip" href="booking.html">Book this performer</a>
+            </div>
+          </div>
+        </div>
+
+        <section class="card" id="band-members-section" style="margin-top: 18px;">
+          <div class="section-heading">
+            <div>
+              <h3 id="band-members-title">Band Members</h3>
+              <div class="section-subtitle">Registered musician accounts linked to this profile.</div>
+            </div>
+          </div>
+          <div class="member-row" id="profile-members"></div>
+        </section>
+
+        <div class="grid-2" style="margin-top: 18px;">
+          <section class="card">
+            <h3>Portfolio</h3>
+            <div class="gallery-grid" id="profile-gallery"></div>
+          </section>
+          <section class="card">
+            <h3>Additional media</h3>
+            <div class="video-grid" id="profile-videos"></div>
+          </section>
+        </div>
+      </main>
+    </div>
+    <div id="logout-modal" class="modal-overlay" aria-hidden="true">
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="logout-title">
+        <h3 id="logout-title">Log out</h3>
+        <p>Are you sure you want to sign out? You will be returned to the landing page.</p>
+        <div class="modal-actions">
+          <button class="btn btn-secondary modal-cancel">Cancel</button>
+          <button class="btn btn-danger modal-confirm">Log out</button>
+        </div>
+      </div>
+    </div>
+    <div id="toast-container" class="toast-container" role="region" aria-live="polite" aria-label="Notifications"></div>
+    <script src="src/api.js?v=band-profiles-20261208"></script>
+    <script src="script.js?v=public-profile-access-20261208"></script>
+    <script src="src/bands.js?v=band-profiles-20261208"></script>
+  </body>
+</html>

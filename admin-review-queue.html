@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GigFinder — Review Queue</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a href="index.html" class="brand"><span class="brand-mark"><img src="src/img/GigFinder%20Logo%20Design.png" alt="GigFinder logo" /></span><span>GigFinder</span></a>
+        <div class="topbar-actions"><button class="icon-pill mobile-only" data-nav-toggle aria-label="Toggle navigation">☰</button><a class="icon-pill hide-mobile" href="notifications.html">Alerts</a><a class="avatar-pill" href="settings.html"><span class="avatar">AD</span><span>Admin</span></a></div>
+      </header>
+      <div class="layout">
+        <aside class="sidebar"><div class="nav-list">
+          <a class="nav-link" data-admin-nav href="admin-dashboard.html">Overview</a>
+          <a class="nav-link active" data-admin-nav href="admin-review-queue.html">Review queue</a>
+          <a class="nav-link" data-admin-nav href="admin-members.html">Members</a>
+          <a class="nav-link" data-admin-nav href="admin-bookings.html">Bookings</a>
+          <a class="nav-link" href="settings.html">Settings</a>
+        </div></aside>
+        <main class="page" id="main-content">
+          <div class="page-header"><div><h2>Review queue</h2><div class="section-subtitle">Resolve profile, payment, and community reports.</div></div><a class="btn btn-secondary" data-admin-nav href="admin-dashboard.html">Back to overview</a></div>
+          <section class="card"><div class="section-heading"><div><h3>Items waiting for review</h3><div class="section-subtitle">7 open items</div></div><span class="badge">Needs attention</span></div>
+            <div class="admin-list">
+              <div class="admin-list-item"><div><strong>Nova &amp; The Echoes</strong><div class="muted small">Profile verification · 18 min ago</div></div><button class="btn btn-secondary" type="button">Review</button></div>
+              <div class="admin-list-item"><div><strong>Payment dispute #GF-2048</strong><div class="muted small">Ava Chen vs. Skyline Duo · 42 min ago</div></div><button class="btn btn-secondary" type="button">Open</button></div>
+              <div class="admin-list-item"><div><strong>Reported message</strong><div class="muted small">Community report · 1 hr ago</div></div><button class="btn btn-secondary" type="button">Inspect</button></div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>

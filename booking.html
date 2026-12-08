@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GigFinder — Booking</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a href="index.html" class="brand">
+          <span class="brand-mark"><img src="src/img/GigFinder%20Logo%20Design.png" alt="GigFinder logo" /></span>
+          <span>GigFinder</span>
+        </a>
+        <div class="topbar-actions">
+          <a class="icon-pill hide-mobile" href="messages.html">Chat</a>
+                  <a class="avatar-pill" href="client-profile.html"><span class="avatar">AC</span><span>Ava</span></a>
+        </div>
+      </header>
+
+      <main class="page">
+        <div class="section-heading">
+          <div>
+            <h2>Custom booking</h2>
+            <div class="section-subtitle">Build your ideal lineup and request the perfect performers for your event.</div>
+          </div>
+        </div>
+
+        <div class="wizard-card">
+          <div class="wizard-steps">
+            <span class="step-pill active">1. Nearby</span>
+            <span class="step-pill active">2. Type</span>
+            <span class="step-pill active">3. Roles</span>
+            <span class="step-pill">4. Matches</span>
+            <span class="step-pill">5. Summary</span>
+          </div>
+
+          <div class="card" style="margin-top: 14px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 8px;">
+              <label class="label" style="margin: 0; font-size: 1.05rem; color: var(--text);">Budget</label>
+              <span class="muted" id="budgetAmountTop">₱50,000</span>
+            </div>
+            <input id="budgetSliderTop" class="input" type="range" min="10000" max="150000" value="50000" style="padding: 0; accent-color: #8b5cf6;" />
+          </div>
+
+          <div class="card" style="margin-top: 14px;">
+            <h3>1. Find nearby musicians</h3>
+            <div class="map-toolbar" style="margin-top: 10px;">
+              <div class="map-search">
+                <span>⌕</span>
+                <input id="nearbySearchInput" type="text" placeholder="Search nearby musicians" />
+              </div>
+              <div class="toolbar-actions">
+                <button id="filterToggleBtn" class="btn btn-secondary" type="button">Filters</button>
+                <button id="myLocationBtn" class="btn btn-primary" type="button">My Location</button>
+              </div>
+            </div>
+            <div class="mini-map" style="margin-top: 12px; position:relative;">
+              <iframe
+                id="nearbyMapFrame"
+                title="Nearby map"
+                src="https://www.google.com/maps?q=Davao%20del%20Sur%20Philippines&z=9&output=embed"
+                loading="lazy"
+                style="position:absolute; inset:0; width:100%; height:100%; border:0; display:block;"
+                referrerpolicy="no-referrer-when-downgrade"
+              ></iframe>
+              <div class="mini-map-pin pin-a"></div>
+              <div class="mini-map-pin pin-b"></div>
+              <div class="mini-map-pin pin-c"></div>
+              <div class="mini-map-pin pin-d"></div>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top: 14px;">
+            <h3>2. Select performer type</h3>
+            <div class="form-field" style="margin-top: 12px;">
+              <label class="label" for="performerTypeSelect">Performer type</label>
+              <select class="select" id="performerTypeSelect" aria-label="Select performer type">
+                <option selected>Solo Singer</option>
+                <option>Band</option>
+                <option>Duo</option>
+                <option>Acoustic Performer</option>
+                <option>DJ</option>
+                <option>Instrumentalist</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top: 14px;">
+            <h3>3. Select required roles</h3>
+            <p class="step-note">Select up to 7 roles for your performance.</p>
+            <div class="role-grid" id="roleGrid">
+              <button type="button" class="role-card">Lead Singer</button>
+              <button type="button" class="role-card">Female Vocalist</button>
+              <button type="button" class="role-card">Male Vocalist</button>
+              <button type="button" class="role-card">Guitarist</button>
+              <button type="button" class="role-card">Bassist</button>
+              <button type="button" class="role-card">Drummer</button>
+              <button type="button" class="role-card">Keyboardist</button>
+              <button type="button" class="role-card">Violinist</button>
+              <button type="button" class="role-card">Saxophonist</button>
+              <button type="button" class="role-card">Percussionist</button>
+              <button type="button" class="role-card">DJ</button>
+              <button type="button" class="role-card">Other</button>
+            </div>
+            <div class="role-feedback" id="roleFeedback"></div>
+          </div>
+
+          <div class="card" style="margin-top: 14px;">
+            <h3>4. Suggested matches</h3>
+            <p id="booking-suggestions-status" class="muted small" role="status"></p>
+            <div class="grid-3" id="booking-suggestions" data-booking-suggestions></div>
+          </div>
+
+          <div class="card" style="margin-top: 14px;">
+            <h3>5. Event details</h3>
+            <div class="form-grid">
+              <div class="full">
+                <label class="label" for="booking-musician">Musician</label>
+                <select class="select" id="booking-musician" required>
+                  <option value="">Open request (no musician selected)</option>
+                </select>
+              </div>
+              <div>
+                <label class="label">Event date</label>
+                <input id="eventDate" class="input" type="date" />
+              </div>
+              <div>
+                <label class="label">Event time</label>
+                <input class="input" id="bookingTime" type="time" />
+              </div>
+              <div>
+                <label class="label">Event end time</label>
+                <input class="input" id="bookingEndTime" type="time" />
+              </div>
+              <div>
+                <label class="label">Event type</label>
+                <select class="select" id="bookingEventType"><option>Wedding</option><option>Birthday</option><option>Festival</option><option>Corporate Event</option><option>School Program</option></select>
+              </div>
+              <div>
+                <label class="label">Booking duration</label>
+                <select id="bookingDuration" class="select">
+                  <option>1 day</option>
+                  <option>2 days</option>
+                  <option>3 days</option>
+                  <option>5 days</option>
+                  <option>1 week</option>
+                  <option>2 weeks</option>
+                  <option>3 weeks</option>
+                  <option>1 month</option>
+                </select>
+              </div>
+              <div>
+                <label class="label">Booking end date</label>
+                <div id="bookingEndDate" class="muted" style="padding: 12px 14px; border: 1px solid var(--border); border-radius: 14px; background: rgba(255,255,255,.95); min-height: 46px; display: flex; align-items: center;">—</div>
+              </div>
+              <div>
+                <label class="label">Venue</label>
+                <input class="input" id="bookingLocation" maxlength="255" required placeholder="Rooftop lounge, hall, garden, etc." />
+              </div>
+              <div class="full">
+                <label class="label">Special requests</label>
+                <textarea class="textarea" id="bookingDetails" rows="4" maxlength="5000" placeholder="Mention any custom setup, set time, or wardrobe idea"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top: 14px;">
+            <h3>6. Booking summary</h3>
+            <div class="summary-box">
+              <div><strong>Selected performer</strong><div class="muted">Choose a registered performer</div></div>
+              <div><strong>Event</strong><div class="muted">Enter event details</div></div>
+              <div><strong>Estimated cost</strong><div class="muted">Rate shown in profile</div></div>
+            </div>
+            <div style="margin-top:12px; display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+              <div style="display:flex; gap:8px; align-items:center;">
+                <label class="label" style="margin:0 8px 0 0;">Payment method</label>
+                <select id="paymentMethod" class="select">
+                  <option value="offline">Offline / Bank transfer</option>
+                  <option value="stripe">Pay with Stripe (requires setup)</option>
+                </select>
+              </div>
+              <div style="flex:1"></div>
+              <button class="btn btn-secondary" onclick="window.location.href='client-dashboard.html'">Go to Dashboard</button>
+              <button id="confirmBookingBtn" class="btn btn-primary" style="margin-top: 0;">Confirm Booking</button>
+            </div>
+            <p class="muted small" id="booking-api-status" role="status"></p>
+          </div>
+        </div>
+      </main>
+    </div>
+    <script src="script.js"></script>
+    <script src="src/api.js?v=database-directory-20261208"></script>
+    <script src="src/bands.js?v=database-directory-20261208"></script>
+    <div id="filter-modal" class="modal-overlay" aria-hidden="true">
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="filter-title" style="max-width:540px;">
+        <h3 id="filter-title">Filters</h3>
+        <div style="display:grid; gap:16px; margin-top:14px;">
+          <label style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
+            <span>Within 10 km</span>
+            <input type="checkbox" checked />
+          </label>
+          <label style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
+            <span>Available now</span>
+            <input type="checkbox" checked />
+          </label>
+          <label style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
+            <span>Solo performers</span>
+            <input type="checkbox" />
+          </label>
+          <label style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
+            <span>Band / groups</span>
+            <input type="checkbox" checked />
+          </label>
+          <label style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
+            <span>Budget under ₱50,000</span>
+            <input type="checkbox" />
+          </label>
+        </div>
+        <div class="modal-actions" style="margin-top:18px;">
+          <button type="button" class="btn btn-secondary" id="filterCancel">Cancel</button>
+          <button type="button" class="btn btn-primary" id="filterApply">Apply</button>
+        </div>
+      </div>
+    </div>
+    <!-- Contract modal -->
+    <div id="contract-modal" class="modal-overlay" aria-hidden="true">
+      <div class="modal" role="dialog" aria-modal="true" style="max-width:720px;">
+        <h3>Booking contract</h3>
+        <div style="height:320px; overflow:auto; border:1px solid var(--border); padding:12px; margin:12px 0; background:var(--surface-strong);">
+          <iframe src="server/contract_template.html" style="width:100%; height:100%; border:0;"></iframe>
+        </div>
+        <div style="display:grid; grid-template-columns: 1fr 200px; gap:8px; align-items:center;">
+          <input id="signerName" class="input" placeholder="Type your full name to sign the contract" />
+          <div>
+            <label style="display:block; margin-bottom:6px;">I agree to the terms</label>
+            <input type="checkbox" id="agreeCheckbox" />
+          </div>
+        </div>
+        <div class="modal-actions" style="margin-top:12px;">
+          <button id="contractCancel" class="btn">Cancel</button>
+          <button id="contractAccept" class="btn btn-primary">Accept & Pay</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      (function(){
+        const filterBtn = document.getElementById('filterToggleBtn');
+        const filterModal = document.getElementById('filter-modal');
+        const filterCancel = document.getElementById('filterCancel');
+        const filterApply = document.getElementById('filterApply');
+
+        function openFilter(){
+          if (!filterModal) return;
+          filterModal.classList.add('open');
+          filterModal.setAttribute('aria-hidden', 'false');
+        }
+
+        function closeFilter(){
+          if (!filterModal) return;
+          filterModal.classList.remove('open');
+          filterModal.setAttribute('aria-hidden', 'true');
+        }
+
+        if (filterBtn) filterBtn.addEventListener('click', () => {
+          if (filterModal && filterModal.classList.contains('open')) {
+            closeFilter();
+          } else {
+            openFilter();
+          }
+        });
+
+        if (filterCancel) filterCancel.addEventListener('click', closeFilter);
+        if (filterApply) filterApply.addEventListener('click', closeFilter);
+
+        if (filterModal) {
+          filterModal.addEventListener('click', (event) => {
+            if (event.target === filterModal) closeFilter();
+          });
+        }
+
+        const confirmBtn = document.getElementById('confirmBookingBtn');
+        const contractModal = document.getElementById('contract-modal');
+        const contractCancel = document.getElementById('contractCancel');
+        const contractAccept = document.getElementById('contractAccept');
+        const agreeCheckbox = document.getElementById('agreeCheckbox');
+        const signerName = document.getElementById('signerName');
+
+        function openContract(){ contractModal.classList.add('open'); contractModal.setAttribute('aria-hidden','false'); }
+        function closeContract(){ contractModal.classList.remove('open'); contractModal.setAttribute('aria-hidden','true'); }
+
+        confirmBtn.addEventListener('click', ()=>{
+          const startTime = document.getElementById('bookingTime').value;
+          const endTime = document.getElementById('bookingEndTime').value;
+          if (!document.getElementById('eventDate').value || !document.getElementById('bookingLocation').value.trim() || !startTime || !endTime) {
+            alert('Please enter the event date, start time, end time, and venue before confirming.');
+            return;
+          }
+          if (endTime <= startTime) {
+            alert('Event end time must be after the start time.');
+            return;
+          }
+          openContract();
+        });
+        contractCancel.addEventListener('click', ()=> closeContract());
+
+        contractAccept.addEventListener('click', async ()=>{
+          if(!agreeCheckbox.checked){ alert('You must agree to the contract terms before confirming.'); return; }
+          if(!signerName.value.trim()){ alert('Please enter your full name to sign.'); signerName.focus(); return; }
+
+          const payload = {
+            title: `${document.getElementById('bookingEventType').value} booking`,
+            event_type: document.getElementById('bookingEventType').value,
+            musician_id: document.getElementById('booking-musician').value || null,
+            date: document.getElementById('eventDate').value,
+            time: document.getElementById('bookingTime').value || null,
+            end_time: document.getElementById('bookingEndTime').value || null,
+            location: document.getElementById('bookingLocation').value.trim(),
+            amount: document.getElementById('budgetSliderTop').value,
+            details: [
+              document.getElementById('bookingDetails').value.trim(),
+              `Duration: ${document.getElementById('bookingDuration').value}`
+            ].filter(Boolean).join('\n'),
+            signed_by: signerName.value.trim(),
+            payment_method: document.getElementById('paymentMethod').value
+          };
+
+          contractAccept.disabled = true;
+          try {
+            const result = await window.GigFinderAPI.request('/bookings', { method: 'POST', body: payload });
+            closeContract();
+            alert(`Booking created. Booking ID: ${result.booking_id}\nPayment status: pending.`);
+            window.location.href = 'client-dashboard.html';
+          } catch (error) {
+            const status = document.getElementById('booking-api-status');
+            status.textContent = error.message;
+            status.style.color = '#b42318';
+            if (error.message.includes('sign in')) {
+              window.location.href = 'login.html';
+            }
+          } finally {
+            contractAccept.disabled = false;
+          }
+        });
+      })();
+    </script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const roleGrid = document.getElementById('roleGrid');
+      const roleFeedback = document.getElementById('roleFeedback');
+      const maxRoles = 7;
+      const myLocationBtn = document.getElementById('myLocationBtn');
+      const nearbyMapFrame = document.getElementById('nearbyMapFrame');
+      const nearbySearchInput = document.getElementById('nearbySearchInput');
+      const eventDateInput = document.getElementById('eventDate');
+      const bookingDurationSelect = document.getElementById('bookingDuration');
+      const bookingEndDate = document.getElementById('bookingEndDate');
+      const directArtistKey = new URLSearchParams(window.location.search).get('artist');
+      const directArtistProfiles = {};
+
+      function pad(value) {
+        return String(value).padStart(2, '0');
+      }
+
+      function formatDateForDisplay(date) {
+        return `${pad(date.getDate())}/${pad(date.getMonth() + 1)}/${date.getFullYear()}`;
+      }
+
+      function updateBookingEndDate() {
+        if (!eventDateInput || !bookingDurationSelect || !bookingEndDate) return;
+
+        const startDateValue = eventDateInput.value;
+        if (!startDateValue) {
+          bookingEndDate.textContent = '—';
+          return;
+        }
+
+        const startDate = new Date(`${startDateValue}T00:00:00`);
+        const durationMap = {
+          '1 day': 1,
+          '2 days': 2,
+          '3 days': 3,
+          '5 days': 5,
+          '1 week': 7,
+          '2 weeks': 14,
+          '3 weeks': 21,
+          '1 month': 30
+        };
+
+        const days = durationMap[bookingDurationSelect.value] || 1;
+        const endDate = new Date(startDate);
+        endDate.setDate(endDate.getDate() + days - 1);
+        bookingEndDate.textContent = formatDateForDisplay(endDate);
+      }
+
+      if (directArtistKey) {
+        const chosenArtist = directArtistProfiles[directArtistKey] || { name: 'Selected performer', type: 'Performer', cost: 'Rate shown in profile' };
+        const summaryRows = document.querySelectorAll('.summary-box > div');
+
+        if (summaryRows.length >= 3) {
+          summaryRows[0].innerHTML = `<strong>Selected performer</strong><div class="muted">${chosenArtist.name} • ${chosenArtist.type}</div>`;
+          summaryRows[2].innerHTML = `<strong>Estimated cost</strong><div class="muted">${chosenArtist.cost}</div>`;
+        }
+
+        const pageHeader = document.querySelector('.section-heading');
+        if (pageHeader) pageHeader.style.display = 'none';
+
+        const wizardCards = document.querySelectorAll('.wizard-card > .card');
+        wizardCards.forEach((card, index) => {
+          if (index < wizardCards.length - 1) {
+            card.style.display = 'none';
+          }
+        });
+
+        const steps = document.querySelector('.wizard-steps');
+        if (steps) steps.style.display = 'none';
+
+        const lastCard = wizardCards[wizardCards.length - 1];
+        if (lastCard) {
+          lastCard.style.marginTop = '0';
+        }
+      }
+
+      if (eventDateInput) {
+        const today = new Date();
+        eventDateInput.value = `${today.getFullYear()}-${pad(today.getMonth() + 1)}-${pad(today.getDate())}`;
+      }
+
+      if (bookingDurationSelect) {
+        bookingDurationSelect.addEventListener('change', updateBookingEndDate);
+      }
+
+      if (eventDateInput) {
+        eventDateInput.addEventListener('input', updateBookingEndDate);
+      }
+
+      updateBookingEndDate();
+
+      function updateMapByCoordinates(lat, lng, zoom = 12) {
+        if (!nearbyMapFrame) return;
+        nearbyMapFrame.src = `https://www.google.com/maps?q=${lat},${lng}&z=${zoom}&output=embed`;
+      }
+
+      function requestUserLocation() {
+        if (!navigator.geolocation) {
+          alert('Geolocation is not supported by this browser.');
+          return;
+        }
+
+        if (myLocationBtn) {
+          myLocationBtn.disabled = true;
+          myLocationBtn.textContent = 'Locating...';
+        }
+
+        navigator.geolocation.getCurrentPosition(
+          function(position) {
+            const { latitude, longitude } = position.coords;
+            updateMapByCoordinates(latitude, longitude, 12);
+            if (myLocationBtn) {
+              myLocationBtn.textContent = 'My Location';
+              myLocationBtn.disabled = false;
+            }
+          },
+          function(error) {
+            console.error('Geolocation error:', error);
+            alert('We could not access your location. Please allow location access or search manually.');
+            if (myLocationBtn) {
+              myLocationBtn.textContent = 'My Location';
+              myLocationBtn.disabled = false;
+            }
+          },
+          { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 }
+        );
+      }
+
+      if (myLocationBtn) {
+        myLocationBtn.addEventListener('click', requestUserLocation);
+      }
+
+      requestUserLocation();
+
+      if (nearbySearchInput && nearbyMapFrame) {
+        nearbySearchInput.addEventListener('keydown', function(event) {
+          if (event.key !== 'Enter') return;
+          event.preventDefault();
+
+          const query = nearbySearchInput.value.trim();
+          if (!query) return;
+
+          const encoded = encodeURIComponent(query);
+          nearbyMapFrame.src = `https://www.google.com/maps?q=${encoded}&z=11&output=embed`;
+        });
+      }
+
+      if (roleGrid && roleFeedback) {
+        roleGrid.addEventListener('click', function(event) {
+          const button = event.target.closest('.role-card');
+          if (!button) return;
+
+          const selectedButtons = Array.from(roleGrid.querySelectorAll('.role-card.active'));
+          const isActive = button.classList.contains('active');
+
+          if (!isActive && selectedButtons.length >= maxRoles) {
+            roleFeedback.textContent = `You can select up to ${maxRoles} roles only.`;
+            roleFeedback.classList.add('warning');
+            return;
+          }
+
+          button.classList.toggle('active');
+          roleFeedback.textContent = '';
+        });
+      }
+
+      const performerTypeGrid = document.getElementById('performerTypeGrid');
+      if (performerTypeGrid) {
+        performerTypeGrid.addEventListener('click', function(event) {
+          const button = event.target.closest('.role-card');
+          if (!button) return;
+
+          Array.from(performerTypeGrid.querySelectorAll('.role-card')).forEach((item) => {
+            item.classList.remove('active');
+          });
+
+          button.classList.add('active');
+        });
+      }
+
+      const budgetSlider = document.getElementById('budgetSliderTop');
+      const budgetAmount = document.getElementById('budgetAmountTop');
+
+      if (budgetSlider && budgetAmount) {
+        const formatAmount = (value) => `₱${Number(value).toLocaleString()}`;
+        budgetAmount.textContent = formatAmount(budgetSlider.value);
+
+        budgetSlider.addEventListener('input', function() {
+          budgetAmount.textContent = formatAmount(this.value);
+        });
+      }
+    });
+  </script>
+</html>

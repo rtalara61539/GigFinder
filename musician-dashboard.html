@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GigFinder — Musician Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="musician-dashboard-page">
+    <div class="app-shell">
+      <header class="topbar">
+        <a href="index.html" class="brand">
+          <span class="brand-mark"><img src="src/img/GigFinder%20Logo%20Design.png" alt="GigFinder logo" /></span>
+          <span>Musician dashboard</span>
+        </a>
+        <div class="topbar-actions">
+          <button class="icon-pill mobile-only" data-nav-toggle>☰</button>
+          <a class="icon-pill hide-mobile" href="messages.html">Inbox</a>
+          <a class="avatar-pill" href="musician-profile.html?view=owner"><span class="avatar">NV</span><span>Nova</span></a>
+        </div>
+      </header>
+
+      <div class="layout">
+        <aside class="sidebar musician-sidebar">
+          <div class="sidebar-section-label">Workspace</div>
+          <div class="nav-list">
+            <a class="nav-link active" href="musician-dashboard.html"><span class="nav-icon" aria-hidden="true">⌂</span><span>Dashboard</span></a>
+            <a class="nav-link" href="bookingrequest.html"><span class="nav-icon" aria-hidden="true">◷</span><span>Booking requests</span><span class="nav-count" id="sidebar-request-count">2</span></a>
+            <a class="nav-link" href="schedule.html"><span class="nav-icon" aria-hidden="true">▦</span><span>Schedule</span></a>
+            <a class="nav-link" href="booking-history.html"><span class="nav-icon" aria-hidden="true">▤</span><span>Booking history</span></a>
+            <a class="nav-link" href="messages.html"><span class="nav-icon" aria-hidden="true">✉</span><span>Messages</span><span class="nav-count">1</span></a>
+            <a class="nav-link" href="notifications.html"><span class="nav-icon" aria-hidden="true">!</span><span>Notifications</span></a>
+          </div>
+          <div class="musician-account-links">
+            <a class="nav-link" href="settings.html"><span class="nav-icon" aria-hidden="true">⚙</span><span>Settings</span></a>
+          </div>
+        </aside>
+
+        <main class="page musician-dashboard-content">
+          <div class="page-header musician-dashboard-header">
+            <div>
+              <div class="dashboard-kicker">Your artist workspace</div>
+              <h2>Musician dashboard</h2>
+              <div class="section-subtitle">Stay ready for the next great room, client, and set.</div>
+            </div>
+            <div class="inline-actions">
+              <a class="btn btn-secondary" href="edit-musician-profile.html">Edit profile</a>
+            </div>
+          </div>
+
+          <div class="musician-status-banner">
+            <div>
+              <strong>Your profile is live</strong>
+              <span>Clients can discover <span data-account-name>Nova &amp; The Echoes</span> and send booking requests.</span>
+            </div>
+              <div class="musician-availability-control"><span class="availability-dot">Available</span><small>Accepting new requests</small></div>
+              <a class="btn btn-primary" href="musician-profile.html?view=owner">View public profile</a>
+          </div>
+
+          <div class="inline-actions" style="margin-bottom: 18px;">
+            <a class="btn btn-primary" href="musician-analytics.html">Open analytics dashboard</a>
+          </div>
+
+          <div class="stats-grid musician-stats">
+            <div class="stat-card">
+              <div class="label">Pending requests</div>
+              <div class="value" id="pending-count">0</div>
+            </div>
+            <div class="stat-card">
+              <div class="label">Upcoming gigs</div>
+              <div class="value" id="upcoming-count">0</div>
+            </div>
+            <div class="stat-card">
+              <div class="label">Earnings</div>
+              <div class="value" id="earnings">₱0</div>
+            </div>
+          </div>
+
+          <div class="grid-2 musician-workspace" style="margin-top: 18px;">
+            <div class="card musician-panel">
+              <div class="panel-heading-row"><div><h3>Booking requests</h3><div class="section-subtitle">Give every opportunity a thoughtful reply.</div></div><span class="badge">Live</span></div>
+              <div id="booking-requests" style="margin-top:12px; display:flex; flex-direction:column; gap:12px;">
+                <!-- Requests rendered here -->
+              </div>
+              <p class="muted small" id="musician-dashboard-status" role="status">Loading your bookings...</p>
+            </div>
+            <div class="card musician-panel availability-panel">
+              <div class="panel-heading-row"><div><h3>Availability calendar</h3><div class="section-subtitle">Your next open dates</div></div><span class="availability-dot">Open</span></div>
+              <div class="calendar">
+                <div class="day-head">S</div><div class="day-head">M</div><div class="day-head">T</div><div class="day-head">W</div><div class="day-head">T</div><div class="day-head">F</div><div class="day-head">S</div>
+                <div class="day-cell">1</div><div class="day-cell">2</div><div class="day-cell">3</div><div class="day-cell active">4</div><div class="day-cell">5</div><div class="day-cell">6</div><div class="day-cell">7</div>
+                <div class="day-cell">8</div><div class="day-cell">9</div><div class="day-cell active">10</div><div class="day-cell">11</div><div class="day-cell">12</div><div class="day-cell">13</div><div class="day-cell">14</div>
+              </div>
+            </div>
+          </div>
+          <!-- Upcoming gigs monitoring -->
+          <div style="margin-top:18px;">
+            <div class="card musician-panel upcoming-panel">
+              <div class="panel-heading-row"><div><h3>Upcoming gigs</h3><div class="section-subtitle">Keep your confirmed schedule close.</div></div><span class="badge">Monitor</span></div>
+              <div id="upcoming-gigs" style="margin-top:12px; display:flex; flex-direction:column; gap:12px;">
+                <!-- Upcoming gigs rendered here -->
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+    <script src="script.js?v=account-name-20261208"></script>
+    <script src="src/api.js?v=account-name-20261208"></script>
+    <!-- Booking details modal -->
+    <div id="booking-modal" class="modal-overlay" aria-hidden="true">
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="booking-modal-title">
+        <h3 id="booking-modal-title">Booking details</h3>
+        <p id="booking-modal-body" class="lead" style="margin-top:8px; margin-bottom:12px;"></p>
+        <div id="booking-modal-meta" style="display:grid; grid-template-columns: 1fr 1fr; gap:8px; margin-bottom:12px; color:var(--muted);"></div>
+        <div id="booking-payment-summary" class="booking-payment-summary"></div>
+        <div class="modal-actions">
+          <button id="modal-accept" class="btn btn-primary">Accept</button>
+          <button id="modal-decline" class="btn btn-secondary">Decline</button>
+          <button id="modal-close" class="btn">Close</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      (function(){
+        let bookings = [];
+        const pendingCountEl = document.getElementById('pending-count');
+        const upcomingCountEl = document.getElementById('upcoming-count');
+        const earningsEl = document.getElementById('earnings');
+        const requestsEl = document.getElementById('booking-requests');
+        const upcomingEl = document.getElementById('upcoming-gigs');
+        const statusEl = document.getElementById('musician-dashboard-status');
+
+        const modalOverlay = document.getElementById('booking-modal');
+        const modalTitle = document.getElementById('booking-modal-title');
+        const modalBody = document.getElementById('booking-modal-body');
+        const modalMeta = document.getElementById('booking-modal-meta');
+        const paymentSummary = document.getElementById('booking-payment-summary');
+        const modalAccept = document.getElementById('modal-accept');
+        const modalDecline = document.getElementById('modal-decline');
+        const modalClose = document.getElementById('modal-close');
+
+        let currentId = null;
+
+        function fmtCurrency(n){ return new Intl.NumberFormat('en-PH', { style: 'currency', currency: 'PHP' }).format(n); }
+        function setStatus(message, isError){
+          statusEl.textContent = message;
+          statusEl.style.color = isError ? '#b42318' : '';
+        }
+
+        function render(){
+          const pending = bookings.filter(b=>b.status==='pending');
+          const upcoming = bookings.filter(b=>b.status==='accepted');
+
+          pendingCountEl.textContent = pending.length;
+          upcomingCountEl.textContent = upcoming.length;
+          const totalEarnings = upcoming.reduce((s,b)=>s + (Number(b.amount)||0), 0);
+          earningsEl.textContent = fmtCurrency(totalEarnings).replace('PHP','₱');
+
+          // Render pending requests
+          requestsEl.textContent = '';
+          pending.forEach(b=>{
+            const card = document.createElement('div');
+            card.className = 'booking-card';
+            card.style.padding = '14px';
+            card.style.display = 'flex';
+            card.style.justifyContent = 'space-between';
+            card.style.alignItems = 'center';
+            const left = document.createElement('div');
+            const title = document.createElement('strong');
+            title.textContent = b.title;
+            const summary = document.createElement('div');
+            summary.className = 'section-subtitle';
+            summary.textContent = `${b.client_name} · ${b.date}${b.time ? ` · ${b.time}` : ''}`;
+            left.appendChild(title);
+            left.appendChild(summary);
+            const actions = document.createElement('div');
+            actions.className = 'inline-actions';
+            const viewBtn = document.createElement('button'); viewBtn.className='btn btn-secondary'; viewBtn.textContent='View details';
+            const acceptBtn = document.createElement('button'); acceptBtn.className='btn btn-primary'; acceptBtn.textContent='Accept';
+            const declineBtn = document.createElement('button'); declineBtn.className='btn btn-secondary'; declineBtn.textContent='Decline';
+
+            viewBtn.addEventListener('click', ()=> openDetails(b.id));
+            acceptBtn.addEventListener('click', ()=> respond(b.id, 'accepted'));
+            declineBtn.addEventListener('click', ()=> respond(b.id, 'declined'));
+
+            actions.appendChild(viewBtn); actions.appendChild(acceptBtn); actions.appendChild(declineBtn);
+            card.appendChild(left); card.appendChild(actions);
+            requestsEl.appendChild(card);
+          });
+
+          // Render upcoming gigs
+          upcomingEl.textContent = '';
+          upcoming.forEach(b=>{
+            const card = document.createElement('div');
+            card.className = 'booking-card';
+            card.style.padding = '12px';
+            card.style.display = 'flex';
+            card.style.justifyContent = 'space-between';
+            card.style.alignItems = 'center';
+            const info = document.createElement('div');
+            const title = document.createElement('strong');
+            title.textContent = b.title;
+            const summary = document.createElement('div');
+            summary.className = 'muted';
+            summary.textContent = `${b.client_name} · ${b.date}${b.time ? ` · ${b.time}` : ''} · ${b.location || ''}`;
+            info.appendChild(title);
+            info.appendChild(summary);
+            const actions = document.createElement('div');
+            actions.style.display = 'flex';
+            actions.style.gap = '8px';
+            const detailsButton = document.createElement('button');
+            detailsButton.type = 'button';
+            detailsButton.className = 'btn btn-secondary';
+            detailsButton.textContent = 'Details';
+            detailsButton.dataset.id = b.id;
+            detailsButton.dataset.action = 'view';
+            const doneButton = document.createElement('button');
+            doneButton.type = 'button';
+            doneButton.className = 'btn';
+            doneButton.textContent = 'Mark done';
+            doneButton.dataset.id = b.id;
+            doneButton.dataset.action = 'complete';
+            actions.appendChild(detailsButton);
+            actions.appendChild(doneButton);
+            card.appendChild(info);
+            card.appendChild(actions);
+            upcomingEl.appendChild(card);
+          });
+
+          // attach listeners for upcoming action buttons
+          upcomingEl.querySelectorAll('button[data-action]').forEach(btn=>{
+            btn.addEventListener('click', (e)=>{
+              const id = btn.getAttribute('data-id');
+              const action = btn.getAttribute('data-action');
+              if(action==='view') openDetails(id);
+              if(action==='complete') { respond(id, 'completed'); }
+            });
+          });
+        }
+
+        function openDetails(id){
+          const b = bookings.find(x=>x.id===id); if(!b) return;
+          currentId = id;
+          modalTitle.textContent = b.title;
+          modalBody.textContent = b.details || '';
+          modalMeta.textContent = '';
+          [['Client', b.client_name], ['Amount', fmtCurrency(Number(b.amount) || 0).replace('PHP','₱')],
+            ['Date', `${b.date}${b.time ? ` ${b.time}` : ''}`], ['Location', b.location]].forEach(item=>{
+            const field = document.createElement('div');
+            const label = document.createElement('strong');
+            label.textContent = item[0];
+            const value = document.createElement('div');
+            value.className = 'muted';
+            value.textContent = item[1] || '';
+            field.appendChild(label);
+            field.appendChild(value);
+            modalMeta.appendChild(field);
+          });
+          paymentSummary.textContent = 'Payment is pending (offline / bank transfer).';
+          modalAccept.hidden = b.status !== 'pending';
+          modalDecline.hidden = b.status !== 'pending';
+          modalOverlay.classList.add('open'); modalOverlay.setAttribute('aria-hidden','false');
+        }
+
+        function closeModal(){ modalOverlay.classList.remove('open'); modalOverlay.setAttribute('aria-hidden','true'); currentId = null; }
+
+        async function respond(id, status){
+          try{
+            await window.GigFinderAPI.request(`/bookings/${encodeURIComponent(id)}/status`, {method:'PATCH', body:{status}});
+            await loadBookings();
+            if(currentId === id) closeModal();
+          }catch(error){ setStatus(error.message, true); }
+        }
+
+        modalAccept.addEventListener('click', ()=>{ if(currentId) respond(currentId, 'accepted'); });
+        modalDecline.addEventListener('click', ()=>{ if(currentId) respond(currentId, 'declined'); });
+        modalClose.addEventListener('click', ()=> closeModal());
+        modalOverlay.addEventListener('click', (e)=>{ if(e.target===modalOverlay) closeModal(); });
+
+        async function loadBookings(){
+          const result = await window.GigFinderAPI.request('/bookings');
+          bookings = result.bookings;
+          render();
+          setStatus(bookings.length ? '' : 'No bookings yet.', false);
+        }
+
+        loadBookings().catch(error=>setStatus(error.message, true));
+      })();
+    </script>
+  </body>
+</html>

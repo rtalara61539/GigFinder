@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GigFinder — Discover local musicians</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="landing-page-shell">
+    <a href="#main-content" class="skip-to-main">Skip to main content</a>
+    <div class="app-shell">
+      <header class="topbar landing-topbar">
+        <a href="index.html" class="brand">
+          <span class="brand-mark"><img src="src/img/GigFinder%20Logo%20Design.png" alt="GigFinder logo" width="44" height="44" /></span>
+          <span>GigFinder</span>
+        </a>
+        <nav class="topbar-actions">
+          <a class="icon-pill hide-mobile" href="login.html">Log in</a>
+          <a class="btn btn-primary" href="register.html">Create account</a>
+          <button class="menu-toggle mobile-only" id="menu-toggle" aria-label="Toggle menu" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </nav>
+        <div id="overflow-menu" class="overflow-menu" role="navigation" aria-label="Mobile menu">
+          <a class="overflow-item" href="login.html">Log in</a>
+          <a class="overflow-item" href="register.html">Create account</a>
+        </div>
+      </header>
+
+      <main class="page landing-content" id="main-content">
+        <section class="hero landing-hero" aria-label="Search for musicians">
+          <div class="hero-copy">
+            <p class="pill">Verified local talent, ready for your next event</p>
+            <h1>Book unforgettable local talent in minutes.</h1>
+            <p class="lead">GigFinder gives clients a polished way to discover, compare, and reserve musicians for weddings, pop-ups, festivals, and private events.</p>
+
+            <div class="hero-search">
+              <div class="search-input-wrap">
+                <div class="search-autocomplete-wrap">
+                  <input type="search" id="search-hero-input" class="search-input" placeholder="Search artist, genre, or city" aria-label="Search artists, genres, or city" aria-autocomplete="list" />
+                  <ul id="search-autocomplete" class="search-autocomplete" role="listbox" aria-label="Search suggestions">
+                    <li class="autocomplete-group">
+                      <div class="autocomplete-label">Recent</div>
+                      <li class="autocomplete-item" data-query="Musicians in Davao del Sur">Musicians in Davao del Sur</li>
+                      <li class="autocomplete-item" data-query="Pop singers">Pop singers</li>
+                      <li class="autocomplete-item" data-query="Wedding DJs">Wedding DJs</li>
+                    </li>
+                    <li class="autocomplete-group">
+                      <div class="autocomplete-label">Popular genres</div>
+                      <li class="autocomplete-item" data-query="Jazz">Jazz</li>
+                      <li class="autocomplete-item" data-query="Hip-hop">Hip-hop</li>
+                      <li class="autocomplete-item" data-query="Indie">Indie</li>
+                    </li>
+                  </ul>
+                </div>
+                <button type="button" class="geo-btn" title="Use my location" aria-label="Use my location">📍</button>
+              </div>
+              <fieldset class="search-filters" aria-label="Filter musicians by genre">
+                <button class="filter-chip" data-filter="jazz" type="button" aria-label="Filter by Jazz">Jazz</button>
+                <button class="filter-chip" data-filter="pop" type="button" aria-label="Filter by Pop">Pop</button>
+                <button class="filter-chip" data-filter="hiphop" type="button" aria-label="Filter by Hip-hop">Hip-hop</button>
+                <button class="filter-chip" data-filter="classical" type="button" aria-label="Filter by Classical">Classical</button>
+              </fieldset>
+              <div class="search-actions">
+                <a class="btn btn-primary" href="nearby-musicians.html">Find musicians</a>
+                <a class="btn btn-secondary" href="musician-login.html">Musician login</a>
+              </div>
+            </div>
+
+            <div class="landing-stats">
+              <div class="stat-card">
+                <div class="value" id="landing-musician-count">...</div>
+                <div class="label">Registered individual musicians</div>
+              </div>
+              <div class="stat-card">
+                <div class="value" id="landing-band-count">...</div>
+                <div class="label">Registered bands</div>
+              </div>
+              <div class="stat-card">
+                <div class="value" id="landing-event-count">...</div>
+                <div class="label">Registered events</div>
+              </div>
+              <div class="stat-card">
+                <div class="value" id="landing-davao-context">Davao del Sur</div>
+                <div class="label">Location context</div>
+              </div>
+              <div class="stat-card">
+                <div class="value">PHP</div>
+                <div class="label">Philippine Peso</div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="hero-panel" aria-label="Featured musicians">
+            <div class="hero-card">
+              <div class="section-heading">
+                <div>
+                  <strong>Musicians available in Davao del Sur</strong>
+                  <div class="section-subtitle">Actual registered musician profiles</div>
+                </div>
+                <span class="badge" aria-label="Artists available now">Available now</span>
+              </div>
+              <ul class="musician-list" id="landing-musician-list" role="list" aria-live="polite">
+                <li class="musician-item">Loading registered performers...</li>
+              </ul>
+            </div>
+          </aside>
+        </section>
+
+        <section class="landing-trust" aria-label="GigFinder trust signals">
+          <div><strong id="landing-trust-musicians">...</strong><span>registered individual musicians</span></div>
+          <div><strong>Davao del Sur</strong><span>local location context</span></div>
+          <div><strong>Secure</strong><span>authenticated bookings</span></div>
+          <div><strong>₱ PHP</strong><span>Philippine Peso</span></div>
+        </section>
+
+        <section class="landing-section">
+          <div class="section-heading landing-section-heading">
+            <div>
+              <h3 class="section-title">From first search to encore.</h3>
+              <div class="section-subtitle">Everything you need to find the right sound and make it official.</div>
+            </div>
+          </div>
+          <div class="landing-how-grid">
+            <article class="landing-step">
+              <span class="step-number">01</span>
+              <h4>Search your vibe</h4>
+              <p>Browse by genre, city, and event style to find artists who fit the room.</p>
+            </article>
+            <article class="landing-step">
+              <span class="step-number">02</span>
+              <h4>Compare with confidence</h4>
+              <p>Review profiles, rates, availability, and feedback before you reach out.</p>
+            </article>
+            <article class="landing-step">
+              <span class="step-number">03</span>
+              <h4>Book the moment</h4>
+              <p>Chat through the details, confirm the date, and give your event its soundtrack.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="landing-proof-grid landing-section">
+          <article class="testimonial-panel">
+            <div class="eyebrow">A better booking story</div>
+            <blockquote>“We found a jazz trio that understood the mood immediately. The whole booking felt easy.”</blockquote>
+            <div class="testimonial-author"><span class="testimonial-avatar">AC</span><span><strong>Ava Chen</strong><small>Private event client</small></span></div>
+          </article>
+          <article class="category-panel">
+            <div class="eyebrow">Made for your kind of night</div>
+            <h3>Start with the occasion.</h3>
+            <div class="category-list">
+              <a href="nearby-musicians.html">Weddings <span>→</span></a>
+              <a href="nearby-musicians.html">Birthdays <span>→</span></a>
+              <a href="nearby-musicians.html">Corporate events <span>→</span></a>
+              <a href="nearby-musicians.html">Festivals <span>→</span></a>
+            </div>
+          </article>
+        </section>
+      </main>
+      <footer class="landing-footer">
+        <a href="index.html" class="brand"><span class="brand-mark"><img src="src/img/GigFinder%20Logo%20Design.png" alt="GigFinder logo" width="36" height="36" /></span><span>GigFinder</span></a>
+        <div><a href="login.html">Log in</a><a href="register.html">Create account</a><a href="settings.html">Settings</a></div>
+      </footer>
+      <!-- Quick booking panel (hidden until Book is clicked) -->
+      <aside id="quick-book-panel" class="quick-book-panel" aria-hidden="true">
+        <button class="quick-close" aria-label="Close quick view">×</button>
+        <div class="quick-content">
+          <div class="musician-meta">
+            <div id="quick-avatar" class="musician-avatar">NV</div>
+            <div>
+              <strong id="quick-name">Artist name</strong>
+              <div class="muted" id="quick-meta">Genre • City • ₱--/hr</div>
+            </div>
+          </div>
+          <div style="margin-top:12px;" id="quick-desc">Quick availability and short bio will appear here.</div>
+          <div class="quick-actions" style="margin-top:14px; display:flex; gap:8px;">
+            <a id="quick-book" class="btn btn-primary" href="bookingrequest.html">Start booking</a>
+            <a id="quick-profile" class="btn btn-secondary" href="musician-profile.html?view=client">View profile</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+    <!-- Toast notification container -->
+    <div id="toast-container" class="toast-container" role="region" aria-live="polite" aria-label="Notifications"></div>
+    <script src="src/api.js?v=live-homepage-data-20261208"></script>
+    <script src="script.js"></script>
+  </body>
+</html>

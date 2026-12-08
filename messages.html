@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GigFinder — Messages</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a href="index.html" class="brand">
+          <span class="brand-mark"><img src="src/img/GigFinder%20Logo%20Design.png" alt="GigFinder logo" /></span>
+          <span>GigFinder</span>
+        </a>
+        <div class="topbar-actions">
+          <a class="icon-pill hide-mobile" href="notifications.html">Notifications</a>
+          <a class="avatar-pill" href="client-profile.html"><span class="avatar">AC</span><span>Ava</span></a>
+        </div>
+      </header>
+
+      <main class="page">
+        <div class="page-header">
+          <div>
+            <h2>Messages</h2>
+            <div class="section-subtitle">Stay connected with artists and confirm event details.</div>
+          </div>
+          <div class="inline-actions">
+            <a class="btn btn-secondary" href="client-dashboard.html">Dashboard</a>
+          </div>
+        </div>
+        <div class="message-shell">
+          <div class="card">
+            <h3>Conversations</h3>
+            <div class="message-list">
+              <div class="message-item"><strong>Nova & The Echoes</strong><div class="muted">Can we adjust the setlist?</div></div>
+              <div class="message-item"><strong>Jules Lane</strong><div class="muted">Availability looks perfect.</div></div>
+            </div>
+          </div>
+          <div class="chat-area">
+            <div class="chat-bubble other">Hi Ava! We can absolutely tailor the set for your evening.</div>
+            <div class="chat-bubble mine">Perfect — I’d love a smoother acoustic intro.</div>
+            <div class="chat-bubble other">No problem. I’ll prepare a short set with two acoustic breaks.</div>
+            <div class="full" style="margin-top: 12px;">
+              <input class="input" placeholder="Type your message" />
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>

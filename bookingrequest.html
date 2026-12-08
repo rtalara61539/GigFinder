@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GigFinder — Booking Requests</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="musician-dashboard-page">
+    <a href="#main-content" class="skip-to-main">Skip to main content</a>
+    <div class="app-shell">
+      <header class="topbar">
+        <a href="index.html" class="brand"><span class="brand-mark"><img src="src/img/GigFinder%20Logo%20Design.png" alt="GigFinder logo" /></span><span>GigFinder</span></a>
+        <div class="topbar-actions">
+          <a class="icon-pill hide-mobile" href="musician-dashboard.html">Dashboard</a>
+          <a class="avatar-pill" href="musician-profile.html?view=owner"><span class="avatar">NV</span><span>Nova</span></a>
+        </div>
+      </header>
+
+      <div class="layout">
+        <aside class="sidebar musician-sidebar">
+          <div class="sidebar-section-label">Workspace</div>
+          <div class="nav-list">
+            <a class="nav-link" href="musician-dashboard.html"><span class="nav-icon" aria-hidden="true">⌂</span><span>Dashboard</span></a>
+            <a class="nav-link active" href="bookingrequest.html"><span class="nav-icon" aria-hidden="true">◷</span><span>Booking requests</span><span class="nav-count" id="booking-request-count">0</span></a>
+            <a class="nav-link" href="schedule.html"><span class="nav-icon" aria-hidden="true">▦</span><span>Schedule</span></a>
+            <a class="nav-link" href="booking-history.html"><span class="nav-icon" aria-hidden="true">▤</span><span>Booking history</span></a>
+            <a class="nav-link" href="messages.html"><span class="nav-icon" aria-hidden="true">✉</span><span>Messages</span><span class="nav-count">1</span></a>
+            <a class="nav-link" href="notifications.html"><span class="nav-icon" aria-hidden="true">!</span><span>Notifications</span></a>
+          </div>
+          <div class="musician-account-links"><a class="nav-link" href="settings.html"><span class="nav-icon" aria-hidden="true">⚙</span><span>Settings</span></a></div>
+        </aside>
+
+        <main class="page musician-dashboard-content" id="main-content">
+          <div class="page-header musician-dashboard-header">
+            <div><div class="dashboard-kicker">Review before you respond</div><h2>Booking requests</h2><div class="section-subtitle">Check event details and payment progress before accepting a gig.</div></div>
+            <a class="btn btn-secondary" href="musician-dashboard.html">Back to dashboard</a>
+          </div>
+
+          <section class="booking-request-page-list" id="booking-request-list" aria-live="polite"></section>
+          <section class="card" style="margin-top:14px;">
+            <h3>Rescheduling requests</h3>
+            <div id="reschedule-request-list" aria-live="polite"></div>
+            <p class="muted" id="reschedule-request-status" role="status"></p>
+          </section>
+          <p class="muted" id="booking-request-status" role="status">Loading booking requests...</p>
+        </main>
+      </div>
+    </div>
+    <script src="src/api.js?v=account-name-20261208"></script>
+    <script src="script.js?v=account-name-20261208"></script>
+  </body>
+</html>

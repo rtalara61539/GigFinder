@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GigFinder — Notifications</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a href="index.html" class="brand">
+          <span class="brand-mark"><img src="src/img/GigFinder%20Logo%20Design.png" alt="GigFinder logo" /></span>
+          <span>GigFinder</span>
+        </a>
+        <div class="topbar-actions">
+          <a class="icon-pill hide-mobile" href="messages.html">Messages</a>
+          <a class="avatar-pill" href="client-profile.html"><span class="avatar">AC</span><span>Ava</span></a>
+        </div>
+      </header>
+
+      <main class="page">
+        <div class="page-header">
+          <div>
+            <h2>Notifications</h2>
+            <div class="section-subtitle">Stay on top of requests, reminders, and responses.</div>
+          </div>
+          <div class="inline-actions">
+            <a class="btn btn-secondary" href="client-dashboard.html">Dashboard</a>
+          </div>
+        </div>
+        <div class="card">
+          <div class="inline-actions" style="margin-bottom:12px;">
+            <button class="btn btn-secondary" id="mark-all-notifications" type="button">Mark all as read</button>
+          </div>
+          <div id="notification-list" aria-live="polite"></div>
+          <p class="muted" id="notification-status" role="status">Loading notifications...</p>
+        </div>
+      </main>
+    </div>
+    <script src="src/api.js"></script>
+  </body>
+</html>

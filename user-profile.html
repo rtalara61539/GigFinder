@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GigFinder — User Profile</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="user-profile-page">
+    <a href="#main-content" class="skip-to-main">Skip to main content</a>
+    <div class="app-shell">
+      <header class="topbar">
+        <a href="index.html" class="brand">
+          <span class="brand-mark"><img src="src/img/GigFinder%20Logo%20Design.png" alt="GigFinder logo" width="44" height="44" /></span>
+          <span>GigFinder</span>
+        </a>
+        <div class="topbar-actions">
+          <a class="icon-pill hide-mobile" href="client-dashboard.html">Dashboard</a>
+          <a class="icon-pill hide-mobile" href="settings.html">Settings</a>
+          <button class="icon-pill logout-btn" type="button">Log out</button>
+          <a class="avatar-pill" href="user-profile.html"><span class="avatar">AC</span><span>Ava</span></a>
+        </div>
+      </header>
+
+      <main class="page" id="main-content">
+        <section class="profile-hero profile-hero-enhanced" aria-label="User profile summary">
+          <div>
+            <div class="profile-identity"><div class="profile-avatar-large" data-account-initials>AC</div><div><p class="profile-eyebrow">Client profile</p><span class="profile-status">Verified account</span></div></div>
+            <h2 data-account-name>Ava Chen</h2>
+            <p class="lead">Planning intimate events, private dinners, and community gatherings with a refined taste for live music.</p>
+            <div class="profile-stats">
+              <span class="pill">Davao del Sur</span>
+              <span class="pill">Verified</span>
+            </div>
+            <div class="profile-actions"><a class="btn btn-primary" href="edit-profile.html">Edit profile</a></div>
+          </div>
+          <div class="hero-card profile-history-card">
+            <div class="profile-panel-heading"><div><div class="profile-eyebrow">Your activity</div><h3>Booking history</h3></div><span class="profile-history-count">8 total</span></div>
+            <div class="timeline">
+              <div class="timeline-item"><strong>Rooftop set</strong><div class="muted">Accepted • 2 weeks ago</div></div>
+              <div class="timeline-item"><strong>Wedding ceremony</strong><div class="muted">Pending • Next month</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top: 18px;">
+          <div class="card profile-panel">
+            <div class="profile-panel-heading"><div><div class="profile-eyebrow">Personalize your experience</div><h3>Preferences</h3></div><span class="profile-panel-mark">⌁</span></div>
+            <div class="toggle-card"><span>Receive booking reminders</span><label class="switch"><input type="checkbox" checked /><span class="slider"></span></label></div>
+            <div class="toggle-card"><span>Allow direct messages</span><label class="switch"><input type="checkbox" checked /><span class="slider"></span></label></div>
+            <div class="toggle-card"><span>Show availability publicly</span><label class="switch"><input type="checkbox" /><span class="slider"></span></label></div>
+          </div>
+          <div class="card profile-panel">
+            <div class="profile-panel-heading"><div><div class="profile-eyebrow">From recent bookings</div><h3>Reviews</h3></div><span class="profile-rating">4.9 <span class="rating-star">★</span></span></div>
+            <div class="timeline">
+              <div class="timeline-item"><strong>5.0 <span class="rating-star">★</span></strong><div class="muted">“Smooth and thoughtful communication from start to finish.”</div></div>
+              <div class="timeline-item"><strong>4.9 <span class="rating-star">★</span></strong><div class="muted">“The booking process felt effortless and premium.”</div></div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+    <!-- Logout confirmation modal -->
+    <div id="logout-modal" class="modal-overlay" aria-hidden="true">
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="logout-title">
+        <h3 id="logout-title">Log out</h3>
+        <p>Are you sure you want to sign out? You will be returned to the landing page.</p>
+        <div class="modal-actions">
+          <button class="btn btn-secondary modal-cancel">Cancel</button>
+          <button class="btn btn-danger modal-confirm">Log out</button>
+        </div>
+      </div>
+    </div>
+    <!-- Toast notification container -->
+    <div id="toast-container" class="toast-container" role="region" aria-live="polite" aria-label="Notifications"></div>
+    <script src="script.js"></script>
+  </body>
+</html>

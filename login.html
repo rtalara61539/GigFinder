@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GigFinder — Login</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a href="index.html" class="brand">
+          <span class="brand-mark"><img src="src/img/GigFinder%20Logo%20Design.png" alt="GigFinder logo" /></span>
+          <span>GigFinder</span>
+        </a>
+        <div class="topbar-actions">
+          <a class="icon-pill hide-mobile" href="register.html">Need an account?</a>
+          <a class="icon-pill" href="musician-login.html">Musician login</a>
+        </div>
+      </header>
+
+      <main class="page">
+        <div class="grid-2">
+          <section class="card">
+            <h2>Welcome back</h2>
+            <p class="lead">Sign in to continue your booking journey or manage your gigs.</p>
+            <form class="form-card" id="login-form" style="margin-top: 16px;">
+              <div class="form-grid">
+                <div class="full">
+                  <label class="label" for="email">Email</label>
+                  <input class="input" id="email" name="email" type="email" autocomplete="email" required placeholder="you@example.com" />
+                </div>
+                <div class="full">
+                  <label class="label" for="password">Password</label>
+                  <input class="input" id="password" name="password" type="password" autocomplete="current-password" required placeholder="••••••••" />
+                </div>
+                <p class="full" data-api-status role="alert"></p>
+                <div class="full">
+                  <button class="btn btn-primary" type="submit">Sign in</button>
+                </div>
+              </div>
+            </form>
+          </section>
+          <section class="card">
+            <h3>Your dashboard</h3>
+            <p class="lead">Sign in and GigFinder will open the dashboard for your account.</p>
+          </section>
+        </div>
+      </main>
+    </div>
+    <script src="src/api.js?v=account-name-20261208"></script>
+    <script src="script.js?v=account-name-20261208"></script>
+  </body>
+</html>
